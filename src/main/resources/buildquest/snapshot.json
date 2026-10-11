@@ -1,0 +1,251 @@
+{
+  "note": "expense-accounting-java から読み取った値の控え。手で直さず --dump-snapshot で作り直す。",
+  "sourceRoot": "%USERPROFILE%\\Desktop\\Calude\\expense-accounting-java",
+  "scannedAt": "2026-10-11",
+  "packages": [
+    ["kikan.app", 4, 1353],
+    ["kikan.app.controls", 12, 3720],
+    ["kikan.app.forms", 164, 48639],
+    ["kikan.app.printing", 2, 899],
+    ["kikan.app.win", 20, 3951],
+    ["kikan.core", 2, 285],
+    ["kikan.core.data", 8, 1412],
+    ["kikan.core.models", 253, 12504],
+    ["kikan.core.navigation", 5, 360],
+    ["kikan.core.services", 86, 35450]
+  ],
+  "testFiles": 87,
+  "testLines": 26592,
+  "pom": {
+    "artifactId": "workflow-kikan-java",
+    "finalName": "workflow-kikan",
+    "groupId": "local.kikan",
+    "release": "25",
+    "version": "1.0.0"
+  },
+  "dependencies": [
+    ["com.microsoft.sqlserver", "mssql-jdbc", "13.6.0.jre11", "", ""],
+    ["com.microsoft.sqlserver", "mssql-jdbc_auth", "13.6.0.x64", "provided", "dll"],
+    ["com.zaxxer", "HikariCP", "7.1.0", "", ""],
+    ["com.fasterxml.jackson.core", "jackson-databind", "2.22.3", "", ""],
+    ["com.microsoft.azure", "msal4j", "1.26.0", "", ""],
+    ["org.eclipse.angus", "angus-mail", "2.0.4", "", ""],
+    ["org.slf4j", "slf4j-nop", "2.0.17", "", ""],
+    ["org.junit.jupiter", "junit-jupiter", "5.13.4", "test", ""]
+  ],
+  "plugins": ["maven-compiler-plugin 3.14.0", "maven-dependency-plugin 3.8.1", "maven-surefire-plugin 3.5.3", "maven-jar-plugin 3.4.2"],
+  "sampleSource": [
+    "package kikan.core.services;",
+    "",
+    "import java.security.MessageDigest;",
+    "import java.security.SecureRandom;",
+    "",
+    "/**",
+    " * PBKDF2-HMAC-SHA256 によるパスワードハッシュ。",
+    " * ソルト 16 バイト / 鍵長 32 バイト / 反復 100,000 回。",
+    " *",
+    " * C# 版 (Rfc2898DeriveBytes.Pbkdf2 + Encoding.UTF8) と同じ値になる。DB の m_user.PasswordHash /",
+    " * PasswordSalt (VARBINARY) をそのまま検証できる。",
+    " * JCE の PBKDF2WithHmacSHA256 は空のパスワードを受け付けない実装があるため、",
+    " * HMAC-SHA256 を MessageDigest で直接組んでいる (RFC 2898 / RFC 2104 のとおり)。",
+    " */",
+    "public final class PasswordHasher {",
+    "    private PasswordHasher() { }",
+    "",
+    "    public static final int Iterations = 100_000;",
+    "    public static final int SaltSize = 16;",
+    "    public static final int KeySize = 32;",
+    "",
+    "    private static final SecureRandom RANDOM = new SecureRandom();",
+    "",
+    "    /** ハッシュとソルトの組 (C# のタプル (byte[] Hash, byte[] Salt))。 */",
+    "    public record HashAndSalt(byte[] hash, byte[] salt) { }",
+    "",
+    "    public static HashAndSalt create(String password) {",
+    "        var salt = new byte[SaltSize];",
+    "        RANDOM.nextBytes(salt);",
+    "        return new HashAndSalt(derive(password, salt), salt);",
+    "    }"
+  ],
+  "libJars": [
+    "angus-activation-2.0.2.jar",
+    "angus-mail-2.0.4.jar",
+    "azure-json-1.4.0.jar",
+    "HikariCP-7.1.0.jar",
+    "jackson-annotations-2.22.jar",
+    "jackson-core-2.22.3.jar",
+    "jackson-databind-2.22.3.jar",
+    "jakarta.activation-api-2.1.3.jar",
+    "jakarta.mail-api-2.1.3.jar",
+    "msal4j-1.26.0.jar",
+    "mssql-jdbc-13.6.0.jre11.jar",
+    "slf4j-api-2.0.17.jar",
+    "slf4j-nop-2.0.17.jar"
+  ],
+  "depTree": [
+    ["pom", "mssql-jdbc"],
+    ["pom", "HikariCP"],
+    ["pom", "jackson-databind"],
+    ["pom", "msal4j"],
+    ["pom", "angus-mail"],
+    ["pom", "slf4j-nop"],
+    ["HikariCP", "slf4j-api"],
+    ["jackson-databind", "jackson-annotations"],
+    ["jackson-databind", "jackson-core"],
+    ["msal4j", "azure-json"],
+    ["angus-mail", "jakarta.activation-api"],
+    ["angus-mail", "jakarta.mail-api"],
+    ["angus-mail", "angus-activation"]
+  ],
+  "optionalOfMssql": 7,
+  "m2Found": ["mssql-jdbc", "HikariCP", "jackson-databind", "msal4j", "angus-mail", "slf4j-nop"],
+  "classFiles": 869,
+  "innerClasses": 313,
+  "testClassFiles": 177,
+  "majorVersion": 69,
+  "minorVersion": 0,
+  "poolCount": 264,
+  "poolPreview": [
+    "#1   = Methodref    java/lang/Object.<init>:()V",
+    "#2   = Class        java/lang/Object",
+    "#3   = NameAndType  <init>:()V",
+    "#4   = Utf8         java/lang/Object",
+    "#5   = Utf8         <init>",
+    "#6   = Utf8         ()V",
+    "#7   = Class        kikan/core/services/PasswordHasher",
+    "#8   = Utf8         kikan/core/services/PasswordHasher",
+    "#9   = Fieldref     kikan/core/services/PasswordHasher.RANDOM:Ljava/security/SecureRandom;",
+    "#10  = NameAndType  RANDOM:Ljava/security/SecureRandom;",
+    "#11  = Utf8         RANDOM",
+    "#12  = Utf8         Ljava/security/SecureRandom;",
+    "#13  = Methodref    java/security/SecureRandom.nextBytes:([B)V",
+    "#14  = Class        java/security/SecureRandom"
+  ],
+  "bytecode": {
+    "src.verify": [
+      "public static boolean verify(String password, byte[] expectedHash, byte[] salt) {",
+      "    if (expectedHash == null || salt == null) return false;",
+      "    var actual = derive(password, salt);",
+      "    return MessageDigest.isEqual(actual, expectedHash);",
+      "}"
+    ],
+    "src.derive": [
+      "public static byte[] derive(String password, byte[] salt) {",
+      "    return pbkdf2Sha256(utf8(password == null ? \"\" : password), salt, Iterations, KeySize);",
+      "}"
+    ],
+    "appClasses": ["EdiRunner$Options.class", "EdiRunner.class", "Program$ShellContext.class", "Program.class", "Session.class", "Ui$1.class", "Ui.class"],
+    "verify": [
+      "   0: aload_1",
+      "   1: ifnull        8",
+      "   4: aload_2",
+      "   5: ifnonnull     10",
+      "   8: iconst_0",
+      "   9: ireturn",
+      "  10: aload_0",
+      "  11: aload_2",
+      "  12: invokestatic  PasswordHasher.derive(String, byte[]) → byte[]",
+      "  15: astore_3",
+      "  16: aload_3",
+      "  17: aload_1",
+      "  18: invokestatic  MessageDigest.isEqual(byte[], byte[]) → boolean",
+      "  21: ireturn"
+    ],
+    "derive": [
+      "   0: aload_0",
+      "   1: ifnonnull     9",
+      "   4: ldc           \"\"",
+      "   6: goto          10",
+      "   9: aload_0",
+      "  10: invokestatic  PasswordHasher.utf8(String) → byte[]",
+      "  13: aload_1",
+      "  14: ldc           100000",
+      "  16: bipush        32",
+      "  18: invokestatic  PasswordHasher.pbkdf2Sha256(byte[], byte[], int, int) → byte[]",
+      "  21: areturn"
+    ],
+    "lambda": [
+      "  26: invokedynamic #0 map() → Database$RowMapper"
+    ],
+    "concat": [
+      " 337: getstatic     AuthService.LockDuration : Duration",
+      " 340: invokevirtual Duration.toMinutes() → long",
+      " 343: invokedynamic #5 makeConcatWithConstants(long) → String"
+    ],
+    "clinit": [
+      "   0: ldc2_w        15L",
+      "   3: invokestatic  Duration.ofMinutes(long) → Duration",
+      "   6: putstatic     AuthService.LockDuration : Duration",
+      "   9: return"
+    ],
+    "lambdaMethods": [
+      "lambda$changePassword$0(Row) → AuthService$HashRow  [合成]",
+      "lambda$findUser$0(Row) → User  [合成]",
+      "lambda$setEntraObjectId$0(Row) → String  [合成]",
+      "lambda$linkAndLogin$0(Row) → String  [合成]",
+      "lambda$login$0(Row) → AuthService$LoginRow  [合成]"
+    ],
+    "main": [
+      "   0: ldc           \"sun.java2d.uiScale.enabled\"",
+      "   2: ldc           \"true\"",
+      "   4: invokestatic  System.setProperty(String, String) → String",
+      "   7: pop",
+      "   8: invokedynamic #0 uncaughtException() → Thread$UncaughtExceptionHandler",
+      "  13: invokestatic  Thread.setDefaultUncaughtExceptionHandler(Thread$UncaughtExceptionHandler)",
+      "  16: invokedynamic #1 run() → Runnable",
+      "  21: invokestatic  SwingUtilities.invokeLater(Runnable)",
+      "  24: return"
+    ],
+    "programMethods": ["<init>", "main", "logFatal", "lambda$main$2 (合成)", "lambda$main$0 (合成)", "lambda$main$1 (合成)"]
+  },
+  "notes": {
+    "src.clinit": "private static final Duration LockDuration = Duration.ofMinutes(15);",
+    "src.lambda": "var row = db.queryFirst(sql, r -> {",
+    "src.concat": ": LoginResult.fail(\"連続して\" + MaxFailedAttempts + \"回失敗したため、アカウントを\" + LockDuration.toMinutes() + \"分間ロックしました。\");",
+    "lambda.bsm": "REF_invokeStatic java/lang/invoke/LambdaMetafactory.metafactory:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodType;Ljava/lang/invoke/MethodHandle;Ljava/lang/invoke/MethodType;)Ljava/lang/invoke/CallSite;",
+    "lambda.impl": "REF_invokeStatic kikan/core/services/AuthService.lambda$login$0:(Lkikan/core/data/Row;)Lkikan/core/services/AuthService$LoginRow;",
+    "concat.recipe": "連続して5回失敗したため、アカウントを\u0001分間ロックしました。",
+    "concat.bsm": "REF_invokeStatic java/lang/invoke/StringConcatFactory.makeConcatWithConstants:(Ljava/lang/invoke/MethodHandles$Lookup;Ljava/lang/String;Ljava/lang/invoke/MethodType;Ljava/lang/String;[Ljava/lang/Object;)Ljava/lang/invoke/CallSite;"
+  },
+  "compilerMade": {
+    "lambdaMethods": 2953,
+    "concatBootstraps": 1834,
+    "lambdaBootstraps": 3354,
+    "objectMethodsBootstraps": 190,
+    "records": 190,
+    "clinit": 83
+  },
+  "jar": {
+    "entries": 896,
+    "mainClass": "kikan.app.Program",
+    "classPath": 13,
+    "name": "workflow-kikan.jar"
+  },
+  "db": {
+    "tables": 160,
+    "views": 4,
+    "sqlFiles": 13
+  },
+  "features": {
+    "lambda": 2922,
+    "var": 8160,
+    "switchArrow": 1468,
+    "textBlock": 735,
+    "instanceofPattern": 504,
+    "record": 190,
+    "switchPattern": 4
+  },
+  "image": {
+    "found": true,
+    "modules": 40,
+    "hasLocaledata": true,
+    "cfg": [
+      "[Application]",
+      "app.classpath=$APPDIR\\workflow-kikan.jar",
+      "app.mainclass=kikan.app.Program",
+      "app.classpath=$APPDIR\\lib\\angus-activation-2.0.2.jar",
+      "app.classpath=$APPDIR\\lib\\angus-mail-2.0.4.jar",
+      "app.classpath=$APPDIR\\lib\\azure-json-1.4.0.jar"
+    ]
+  }
+}

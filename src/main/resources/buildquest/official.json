@@ -1,0 +1,1989 @@
+{
+  "fetchedAt": "2026-10-11 19:57",
+  "jlsVersions": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "jvmsVersions": [
+    7,
+    8,
+    9,
+    10,
+    11,
+    12,
+    13,
+    14,
+    15,
+    16,
+    17,
+    18,
+    19,
+    20,
+    21,
+    22,
+    23,
+    24,
+    25,
+    26,
+    27
+  ],
+  "jvmsUsed": 27,
+  "instructions": [
+    [
+      "aaload",
+      50,
+      "aaload",
+      "jvms-6.5.aaload",
+      "Load reference from array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type reference. The index must be of type int. Both arrayref and index are popped from the operand stack. The reference value in the component of the array at index is retrieved and pushed onto the operand stack."
+    ],
+    [
+      "aastore",
+      83,
+      "aastore",
+      "jvms-6.5.aastore",
+      "Store into reference array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type reference. The index must be of type int, and value must be of type reference. The arrayref, index, and value are popped from the operand stack."
+    ],
+    [
+      "aconst_null",
+      1,
+      "aconst_null",
+      "jvms-6.5.aconst_null",
+      "Push null",
+      "Push the null object reference onto the operand stack."
+    ],
+    [
+      "aload",
+      25,
+      "aload",
+      "jvms-6.5.aload",
+      "Load reference from local variable",
+      "The index is an unsigned byte that must be an index into the local variable array of the current frame (§2.6). The local variable at index must contain a reference. The objectref in the local variable at index is pushed onto the operand stack."
+    ],
+    [
+      "aload_0",
+      42,
+      "aload_<n>",
+      "jvms-6.5.aload_n",
+      "Load reference from local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The local variable at <n> must contain a reference. The objectref in the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "aload_1",
+      43,
+      "aload_<n>",
+      "jvms-6.5.aload_n",
+      "Load reference from local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The local variable at <n> must contain a reference. The objectref in the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "aload_2",
+      44,
+      "aload_<n>",
+      "jvms-6.5.aload_n",
+      "Load reference from local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The local variable at <n> must contain a reference. The objectref in the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "aload_3",
+      45,
+      "aload_<n>",
+      "jvms-6.5.aload_n",
+      "Load reference from local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The local variable at <n> must contain a reference. The objectref in the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "anewarray",
+      189,
+      "anewarray",
+      "jvms-6.5.anewarray",
+      "Create new array of reference",
+      "The count must be of type int. It is popped off the operand stack. The count represents the number of components of the array to be created. The unsigned indexbyte1 and indexbyte2 are used to construct an index into the run-time constant pool of the current class (§2.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The run-time constant pool entry at the index must be a symbolic reference to a class, array, or interface type. The named class, array, or interface type is resolved (§5.4.3.1). A new array with components of that type, of length count, is allocated from the garbage-collected heap, and a reference arrayref to this new array object is pushed onto the operand sta …"
+    ],
+    [
+      "areturn",
+      176,
+      "areturn",
+      "jvms-6.5.areturn",
+      "Return reference from method",
+      "The objectref must be of type reference and must refer to an object of a type that is assignment compatible (JLS §5.2) with the type represented by the return descriptor (§4.3.3) of the current method. If the current method is a synchronized method, the monitor entered or reentered on invocation of the method is updated and possibly exited as if by execution of a monitorexit instruction (§monitorexit) in the current thread. If no exception is thrown, objectref is popped from the operand stack of the current frame (§2.6) and pushed onto the operand stack of the frame of the invoker. Any other values on the operand stack of the current method are discarded."
+    ],
+    [
+      "arraylength",
+      190,
+      "arraylength",
+      "jvms-6.5.arraylength",
+      "Get length of array",
+      "The arrayref must be of type reference and must refer to an array. It is popped from the operand stack. The length of the array it references is determined. That length is pushed onto the operand stack as an int."
+    ],
+    [
+      "astore",
+      58,
+      "astore",
+      "jvms-6.5.astore",
+      "Store reference into local variable",
+      "The index is an unsigned byte that must be an index into the local variable array of the current frame (§2.6). The objectref on the top of the operand stack must be of type returnAddress or of type reference. It is popped from the operand stack, and the value of the local variable at index is set to objectref."
+    ],
+    [
+      "astore_0",
+      75,
+      "astore_<n>",
+      "jvms-6.5.astore_n",
+      "Store reference into local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The objectref on the top of the operand stack must be of type returnAddress or of type reference. It is popped from the operand stack, and the value of the local variable at <n> is set to objectref."
+    ],
+    [
+      "astore_1",
+      76,
+      "astore_<n>",
+      "jvms-6.5.astore_n",
+      "Store reference into local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The objectref on the top of the operand stack must be of type returnAddress or of type reference. It is popped from the operand stack, and the value of the local variable at <n> is set to objectref."
+    ],
+    [
+      "astore_2",
+      77,
+      "astore_<n>",
+      "jvms-6.5.astore_n",
+      "Store reference into local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The objectref on the top of the operand stack must be of type returnAddress or of type reference. It is popped from the operand stack, and the value of the local variable at <n> is set to objectref."
+    ],
+    [
+      "astore_3",
+      78,
+      "astore_<n>",
+      "jvms-6.5.astore_n",
+      "Store reference into local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The objectref on the top of the operand stack must be of type returnAddress or of type reference. It is popped from the operand stack, and the value of the local variable at <n> is set to objectref."
+    ],
+    [
+      "athrow",
+      191,
+      "athrow",
+      "jvms-6.5.athrow",
+      "Throw exception or error",
+      "The objectref must be of type reference and must refer to an object that is an instance of class Throwable or of a subclass of Throwable. It is popped from the operand stack. The objectref is then thrown by searching the current method (§2.6) for the first exception handler that matches the class of objectref, as given by the algorithm in §2.10."
+    ],
+    [
+      "baload",
+      51,
+      "baload",
+      "jvms-6.5.baload",
+      "Load byte or boolean from array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type byte or of type boolean. The index must be of type int. Both arrayref and index are popped from the operand stack. The byte value in the component of the array at index is retrieved, sign-extended to an int value, and pushed onto the top of the operand stack."
+    ],
+    [
+      "bastore",
+      84,
+      "bastore",
+      "jvms-6.5.bastore",
+      "Store into byte or boolean array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type byte or of type boolean. The index and the value must both be of type int. The arrayref, index, and value are popped from the operand stack."
+    ],
+    [
+      "bipush",
+      16,
+      "bipush",
+      "jvms-6.5.bipush",
+      "Push byte",
+      "The immediate byte is sign-extended to an int value. That value is pushed onto the operand stack."
+    ],
+    [
+      "caload",
+      52,
+      "caload",
+      "jvms-6.5.caload",
+      "Load char from array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type char. The index must be of type int. Both arrayref and index are popped from the operand stack. The component of the array at index is retrieved and zero-extended to an int value. That value is pushed onto the operand stack."
+    ],
+    [
+      "castore",
+      85,
+      "castore",
+      "jvms-6.5.castore",
+      "Store into char array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type char. The index and the value must both be of type int. The arrayref, index, and value are popped from the operand stack. The int value is truncated to a char and stored as the component of the array indexed by index."
+    ],
+    [
+      "checkcast",
+      192,
+      "checkcast",
+      "jvms-6.5.checkcast",
+      "Check whether object is of given type",
+      "The objectref must be of type reference. The unsigned indexbyte1 and indexbyte2 are used to construct an index into the run-time constant pool of the current class (§2.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The run-time constant pool entry at the index must be a symbolic reference to a class, array, or interface type."
+    ],
+    [
+      "d2f",
+      144,
+      "d2f",
+      "jvms-6.5.d2f",
+      "Convert double to float",
+      "The value on the top of the operand stack must be of type double. It is popped from the operand stack and converted to a float result using the round to nearest rounding policy (§2.8). The result is pushed onto the operand stack."
+    ],
+    [
+      "d2i",
+      142,
+      "d2i",
+      "jvms-6.5.d2i",
+      "Convert double to int",
+      "The value on the top of the operand stack must be of type double. It is popped from the operand stack and converted to an int result. The result is pushed onto the operand stack:"
+    ],
+    [
+      "d2l",
+      143,
+      "d2l",
+      "jvms-6.5.d2l",
+      "Convert double to long",
+      "The value on the top of the operand stack must be of type double. It is popped from the operand stack and converted to a long. The result is pushed onto the operand stack:"
+    ],
+    [
+      "dadd",
+      99,
+      "dadd",
+      "jvms-6.5.dadd",
+      "Add double",
+      "Both value1 and value2 must be of type double. The values are popped from the operand stack. The double result is value1 + value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "daload",
+      49,
+      "daload",
+      "jvms-6.5.daload",
+      "Load double from array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type double. The index must be of type int. Both arrayref and index are popped from the operand stack. The double value in the component of the array at index is retrieved and pushed onto the operand stack."
+    ],
+    [
+      "dastore",
+      82,
+      "dastore",
+      "jvms-6.5.dastore",
+      "Store into double array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type double. The index must be of type int, and value must be of type double. The arrayref, index, and value are popped from the operand stack. The double value is stored as the component of the array indexed by index."
+    ],
+    [
+      "dcmpg",
+      152,
+      "dcmp<op>",
+      "jvms-6.5.dcmp_op",
+      "Compare double",
+      "Both value1 and value2 must be of type double. The values are popped from the operand stack and a floating-point comparison is performed:"
+    ],
+    [
+      "dcmpl",
+      151,
+      "dcmp<op>",
+      "jvms-6.5.dcmp_op",
+      "Compare double",
+      "Both value1 and value2 must be of type double. The values are popped from the operand stack and a floating-point comparison is performed:"
+    ],
+    [
+      "dconst_0",
+      14,
+      "dconst_<d>",
+      "jvms-6.5.dconst_d",
+      "Push double",
+      "Push the double constant <d> (0.0 or 1.0) onto the operand stack."
+    ],
+    [
+      "dconst_1",
+      15,
+      "dconst_<d>",
+      "jvms-6.5.dconst_d",
+      "Push double",
+      "Push the double constant <d> (0.0 or 1.0) onto the operand stack."
+    ],
+    [
+      "ddiv",
+      111,
+      "ddiv",
+      "jvms-6.5.ddiv",
+      "Divide double",
+      "Both value1 and value2 must be of type double. The values are popped from the operand stack. The double result is value1 / value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "dload",
+      24,
+      "dload",
+      "jvms-6.5.dload",
+      "Load double from local variable",
+      "The index is an unsigned byte. Both index and index+1 must be indices into the local variable array of the current frame (§2.6). The local variable at index must contain a double. The value of the local variable at index is pushed onto the operand stack."
+    ],
+    [
+      "dload_0",
+      38,
+      "dload_<n>",
+      "jvms-6.5.dload_n",
+      "Load double from local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The local variable at <n> must contain a double. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "dload_1",
+      39,
+      "dload_<n>",
+      "jvms-6.5.dload_n",
+      "Load double from local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The local variable at <n> must contain a double. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "dload_2",
+      40,
+      "dload_<n>",
+      "jvms-6.5.dload_n",
+      "Load double from local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The local variable at <n> must contain a double. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "dload_3",
+      41,
+      "dload_<n>",
+      "jvms-6.5.dload_n",
+      "Load double from local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The local variable at <n> must contain a double. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "dmul",
+      107,
+      "dmul",
+      "jvms-6.5.dmul",
+      "Multiply double",
+      "Both value1 and value2 must be of type double. The values are popped from the operand stack. The double result is value1 * value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "dneg",
+      119,
+      "dneg",
+      "jvms-6.5.dneg",
+      "Negate double",
+      "The value must be of type double. It is popped from the operand stack. The double result is the arithmetic negation of value. The result is pushed onto the operand stack."
+    ],
+    [
+      "drem",
+      115,
+      "drem",
+      "jvms-6.5.drem",
+      "Remainder double",
+      "Both value1 and value2 must be of type double. The values are popped from the operand stack. The double result is calculated and pushed onto the operand stack."
+    ],
+    [
+      "dreturn",
+      175,
+      "dreturn",
+      "jvms-6.5.dreturn",
+      "Return double from method",
+      "The current method must have return type double. The value must be of type double. If the current method is a synchronized method, the monitor entered or reentered on invocation of the method is updated and possibly exited as if by execution of a monitorexit instruction (§monitorexit) in the current thread. If no exception is thrown, value is popped from the operand stack of the current frame (§2.6) and pushed onto the operand stack of the frame of the invoker. Any other values on the operand stack of the current method are discarded."
+    ],
+    [
+      "dstore",
+      57,
+      "dstore",
+      "jvms-6.5.dstore",
+      "Store double into local variable",
+      "The index is an unsigned byte. Both index and index+1 must be indices into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type double. It is popped from the operand stack. The local variables at index and index+1 are set to value."
+    ],
+    [
+      "dstore_0",
+      71,
+      "dstore_<n>",
+      "jvms-6.5.dstore_n",
+      "Store double into local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type double. It is popped from the operand stack. The local variables at <n> and <n>+1 are set to value."
+    ],
+    [
+      "dstore_1",
+      72,
+      "dstore_<n>",
+      "jvms-6.5.dstore_n",
+      "Store double into local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type double. It is popped from the operand stack. The local variables at <n> and <n>+1 are set to value."
+    ],
+    [
+      "dstore_2",
+      73,
+      "dstore_<n>",
+      "jvms-6.5.dstore_n",
+      "Store double into local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type double. It is popped from the operand stack. The local variables at <n> and <n>+1 are set to value."
+    ],
+    [
+      "dstore_3",
+      74,
+      "dstore_<n>",
+      "jvms-6.5.dstore_n",
+      "Store double into local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type double. It is popped from the operand stack. The local variables at <n> and <n>+1 are set to value."
+    ],
+    [
+      "dsub",
+      103,
+      "dsub",
+      "jvms-6.5.dsub",
+      "Subtract double",
+      "Both value1 and value2 must be of type double. The values are popped from the operand stack. The double result is value1 - value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "dup",
+      89,
+      "dup",
+      "jvms-6.5.dup",
+      "Duplicate the top operand stack value",
+      "Duplicate the top value on the operand stack and push the duplicated value onto the operand stack."
+    ],
+    [
+      "dup_x1",
+      90,
+      "dup_x1",
+      "jvms-6.5.dup_x1",
+      "Duplicate the top operand stack value and insert two values down",
+      "Duplicate the top value on the operand stack and insert the duplicated value two values down in the operand stack."
+    ],
+    [
+      "dup_x2",
+      91,
+      "dup_x2",
+      "jvms-6.5.dup_x2",
+      "Duplicate the top operand stack value and insert two or three values down",
+      "Duplicate the top value on the operand stack and insert the duplicated value two or three values down in the operand stack."
+    ],
+    [
+      "dup2",
+      92,
+      "dup2",
+      "jvms-6.5.dup2",
+      "Duplicate the top one or two operand stack values",
+      "Duplicate the top one or two values on the operand stack and push the duplicated value or values back onto the operand stack in the original order."
+    ],
+    [
+      "dup2_x1",
+      93,
+      "dup2_x1",
+      "jvms-6.5.dup2_x1",
+      "Duplicate the top one or two operand stack values and insert two or three values down",
+      "Duplicate the top one or two values on the operand stack and insert the duplicated values, in the original order, one value beneath the original value or values in the operand stack."
+    ],
+    [
+      "dup2_x2",
+      94,
+      "dup2_x2",
+      "jvms-6.5.dup2_x2",
+      "Duplicate the top one or two operand stack values and insert two, three, or four values down",
+      "Duplicate the top one or two values on the operand stack and insert the duplicated values, in the original order, into the operand stack."
+    ],
+    [
+      "f2d",
+      141,
+      "f2d",
+      "jvms-6.5.f2d",
+      "Convert float to double",
+      "The value on the top of the operand stack must be of type float. It is popped from the operand stack and converted to a double result. The result is pushed onto the operand stack."
+    ],
+    [
+      "f2i",
+      139,
+      "f2i",
+      "jvms-6.5.f2i",
+      "Convert float to int",
+      "The value on the top of the operand stack must be of type float. It is popped from the operand stack and converted to an int result. The result is pushed onto the operand stack:"
+    ],
+    [
+      "f2l",
+      140,
+      "f2l",
+      "jvms-6.5.f2l",
+      "Convert float to long",
+      "The value on the top of the operand stack must be of type float. It is popped from the operand stack and converted to a long result. The result is pushed onto the operand stack:"
+    ],
+    [
+      "fadd",
+      98,
+      "fadd",
+      "jvms-6.5.fadd",
+      "Add float",
+      "Both value1 and value2 must be of type float. The values are popped from the operand stack. The float result is value1 + value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "faload",
+      48,
+      "faload",
+      "jvms-6.5.faload",
+      "Load float from array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type float. The index must be of type int. Both arrayref and index are popped from the operand stack. The float value in the component of the array at index is retrieved and pushed onto the operand stack."
+    ],
+    [
+      "fastore",
+      81,
+      "fastore",
+      "jvms-6.5.fastore",
+      "Store into float array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type float. The index must be of type int, and the value must be of type float. The arrayref, index, and value are popped from the operand stack. The float value is stored as the component of the array indexed by index."
+    ],
+    [
+      "fcmpg",
+      150,
+      "fcmp<op>",
+      "jvms-6.5.fcmp_op",
+      "Compare float",
+      "Both value1 and value2 must be of type float. The values are popped from the operand stack and a floating-point comparison is performed:"
+    ],
+    [
+      "fcmpl",
+      149,
+      "fcmp<op>",
+      "jvms-6.5.fcmp_op",
+      "Compare float",
+      "Both value1 and value2 must be of type float. The values are popped from the operand stack and a floating-point comparison is performed:"
+    ],
+    [
+      "fconst_0",
+      11,
+      "fconst_<f>",
+      "jvms-6.5.fconst_f",
+      "Push float",
+      "Push the float constant <f> (0.0, 1.0, or 2.0) onto the operand stack."
+    ],
+    [
+      "fconst_1",
+      12,
+      "fconst_<f>",
+      "jvms-6.5.fconst_f",
+      "Push float",
+      "Push the float constant <f> (0.0, 1.0, or 2.0) onto the operand stack."
+    ],
+    [
+      "fconst_2",
+      13,
+      "fconst_<f>",
+      "jvms-6.5.fconst_f",
+      "Push float",
+      "Push the float constant <f> (0.0, 1.0, or 2.0) onto the operand stack."
+    ],
+    [
+      "fdiv",
+      110,
+      "fdiv",
+      "jvms-6.5.fdiv",
+      "Divide float",
+      "Both value1 and value2 must be of type float. The values are popped from the operand stack. The float result is value1 / value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "fload",
+      23,
+      "fload",
+      "jvms-6.5.fload",
+      "Load float from local variable",
+      "The index is an unsigned byte that must be an index into the local variable array of the current frame (§2.6). The local variable at index must contain a float. The value of the local variable at index is pushed onto the operand stack."
+    ],
+    [
+      "fload_0",
+      34,
+      "fload_<n>",
+      "jvms-6.5.fload_n",
+      "Load float from local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The local variable at <n> must contain a float. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "fload_1",
+      35,
+      "fload_<n>",
+      "jvms-6.5.fload_n",
+      "Load float from local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The local variable at <n> must contain a float. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "fload_2",
+      36,
+      "fload_<n>",
+      "jvms-6.5.fload_n",
+      "Load float from local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The local variable at <n> must contain a float. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "fload_3",
+      37,
+      "fload_<n>",
+      "jvms-6.5.fload_n",
+      "Load float from local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The local variable at <n> must contain a float. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "fmul",
+      106,
+      "fmul",
+      "jvms-6.5.fmul",
+      "Multiply float",
+      "Both value1 and value2 must be of type float. The values are popped from the operand stack. The float result is value1 * value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "fneg",
+      118,
+      "fneg",
+      "jvms-6.5.fneg",
+      "Negate float",
+      "The value must be of type float. It is popped from the operand stack. The float result is the arithmetic negation of value. The result is pushed onto the operand stack."
+    ],
+    [
+      "frem",
+      114,
+      "frem",
+      "jvms-6.5.frem",
+      "Remainder float",
+      "Both value1 and value2 must be of type float. The values are popped from the operand stack. The float result is calculated and pushed onto the operand stack."
+    ],
+    [
+      "freturn",
+      174,
+      "freturn",
+      "jvms-6.5.freturn",
+      "Return float from method",
+      "The current method must have return type float. The value must be of type float. If the current method is a synchronized method, the monitor entered or reentered on invocation of the method is updated and possibly exited as if by execution of a monitorexit instruction (§monitorexit) in the current thread. If no exception is thrown, value is popped from the operand stack of the current frame (§2.6) and pushed onto the operand stack of the frame of the invoker. Any other values on the operand stack of the current method are discarded."
+    ],
+    [
+      "fstore",
+      56,
+      "fstore",
+      "jvms-6.5.fstore",
+      "Store float into local variable",
+      "The index is an unsigned byte that must be an index into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type float. It is popped from the operand stack, and the value of the local variable at index is set to value."
+    ],
+    [
+      "fstore_0",
+      67,
+      "fstore_<n>",
+      "jvms-6.5.fstore_n",
+      "Store float into local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type float. It is popped from the operand stack, and the value of the local variable at <n> is set to value."
+    ],
+    [
+      "fstore_1",
+      68,
+      "fstore_<n>",
+      "jvms-6.5.fstore_n",
+      "Store float into local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type float. It is popped from the operand stack, and the value of the local variable at <n> is set to value."
+    ],
+    [
+      "fstore_2",
+      69,
+      "fstore_<n>",
+      "jvms-6.5.fstore_n",
+      "Store float into local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type float. It is popped from the operand stack, and the value of the local variable at <n> is set to value."
+    ],
+    [
+      "fstore_3",
+      70,
+      "fstore_<n>",
+      "jvms-6.5.fstore_n",
+      "Store float into local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type float. It is popped from the operand stack, and the value of the local variable at <n> is set to value."
+    ],
+    [
+      "fsub",
+      102,
+      "fsub",
+      "jvms-6.5.fsub",
+      "Subtract float",
+      "Both value1 and value2 must be of type float. The values are popped from the operand stack. The float result is value1 - value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "getfield",
+      180,
+      "getfield",
+      "jvms-6.5.getfield",
+      "Fetch field from object",
+      "The unsigned indexbyte1 and indexbyte2 are used to construct an index into the run-time constant pool of the current class (§2.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The run-time constant pool entry at the index must be a symbolic reference to a field (§5.1), which gives the name and descriptor of the field as well as a symbolic reference to the class in which the field is to be found. The referenced field is resolved (§5.4.3.2)."
+    ],
+    [
+      "getstatic",
+      178,
+      "getstatic",
+      "jvms-6.5.getstatic",
+      "Get static field from class",
+      "The unsigned indexbyte1 and indexbyte2 are used to construct an index into the run-time constant pool of the current class (§2.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The run-time constant pool entry at the index must be a symbolic reference to a field (§5.1), which gives the name and descriptor of the field as well as a symbolic reference to the class or interface in which the field is to be found. The referenced field is resolved (§5.4.3.2)."
+    ],
+    [
+      "goto",
+      167,
+      "goto",
+      "jvms-6.5.goto",
+      "Branch always",
+      "The unsigned bytes branchbyte1 and branchbyte2 are used to construct a signed 16-bit branchoffset, where branchoffset is (branchbyte1 << 8) | branchbyte2. Execution proceeds at that offset from the address of the opcode of this goto instruction. The target address must be that of an opcode of an instruction within the method that contains this goto instruction."
+    ],
+    [
+      "goto_w",
+      200,
+      "goto_w",
+      "jvms-6.5.goto_w",
+      "Branch always (wide index)",
+      "The unsigned bytes branchbyte1, branchbyte2, branchbyte3, and branchbyte4 are used to construct a signed 32-bit branchoffset, where branchoffset is (branchbyte1 << 24) | (branchbyte2 << 16) | (branchbyte3 << 8) | branchbyte4. Execution proceeds at that offset from the address of the opcode of this goto_w instruction. The target address must be that of an opcode of an instruction within the method that contains this goto_w instruction."
+    ],
+    [
+      "i2b",
+      145,
+      "i2b",
+      "jvms-6.5.i2b",
+      "Convert int to byte",
+      "The value on the top of the operand stack must be of type int. It is popped from the operand stack, truncated to a byte, then sign-extended to an int result. The result is pushed onto the operand stack."
+    ],
+    [
+      "i2c",
+      146,
+      "i2c",
+      "jvms-6.5.i2c",
+      "Convert int to char",
+      "The value on the top of the operand stack must be of type int. It is popped from the operand stack, truncated to char, then zero-extended to an int result. The result is pushed onto the operand stack."
+    ],
+    [
+      "i2d",
+      135,
+      "i2d",
+      "jvms-6.5.i2d",
+      "Convert int to double",
+      "The value on the top of the operand stack must be of type int. It is popped from the operand stack and converted to a double result. The result is pushed onto the operand stack."
+    ],
+    [
+      "i2f",
+      134,
+      "i2f",
+      "jvms-6.5.i2f",
+      "Convert int to float",
+      "The value on the top of the operand stack must be of type int. It is popped from the operand stack and converted to a float result using the round to nearest rounding policy (§2.8). The result is pushed onto the operand stack."
+    ],
+    [
+      "i2l",
+      133,
+      "i2l",
+      "jvms-6.5.i2l",
+      "Convert int to long",
+      "The value on the top of the operand stack must be of type int. It is popped from the operand stack and sign-extended to a long result. The result is pushed onto the operand stack."
+    ],
+    [
+      "i2s",
+      147,
+      "i2s",
+      "jvms-6.5.i2s",
+      "Convert int to short",
+      "The value on the top of the operand stack must be of type int. It is popped from the operand stack, truncated to a short, then sign-extended to an int result. The result is pushed onto the operand stack."
+    ],
+    [
+      "iadd",
+      96,
+      "iadd",
+      "jvms-6.5.iadd",
+      "Add int",
+      "Both value1 and value2 must be of type int. The values are popped from the operand stack. The int result is value1 + value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "iaload",
+      46,
+      "iaload",
+      "jvms-6.5.iaload",
+      "Load int from array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type int. The index must be of type int. Both arrayref and index are popped from the operand stack. The int value in the component of the array at index is retrieved and pushed onto the operand stack."
+    ],
+    [
+      "iand",
+      126,
+      "iand",
+      "jvms-6.5.iand",
+      "Bitwise AND int",
+      "Both value1 and value2 must be of type int. They are popped from the operand stack. An int result is calculated by taking the bitwise AND (conjunction) of value1 and value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "iastore",
+      79,
+      "iastore",
+      "jvms-6.5.iastore",
+      "Store into int array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type int. Both index and value must be of type int. The arrayref, index, and value are popped from the operand stack. The int value is stored as the component of the array indexed by index."
+    ],
+    [
+      "iconst_m1",
+      2,
+      "iconst_<i>",
+      "jvms-6.5.iconst_i",
+      "Push int constant",
+      "Push the int constant <i> (-1, 0, 1, 2, 3, 4 or 5) onto the operand stack."
+    ],
+    [
+      "iconst_0",
+      3,
+      "iconst_<i>",
+      "jvms-6.5.iconst_i",
+      "Push int constant",
+      "Push the int constant <i> (-1, 0, 1, 2, 3, 4 or 5) onto the operand stack."
+    ],
+    [
+      "iconst_1",
+      4,
+      "iconst_<i>",
+      "jvms-6.5.iconst_i",
+      "Push int constant",
+      "Push the int constant <i> (-1, 0, 1, 2, 3, 4 or 5) onto the operand stack."
+    ],
+    [
+      "iconst_2",
+      5,
+      "iconst_<i>",
+      "jvms-6.5.iconst_i",
+      "Push int constant",
+      "Push the int constant <i> (-1, 0, 1, 2, 3, 4 or 5) onto the operand stack."
+    ],
+    [
+      "iconst_3",
+      6,
+      "iconst_<i>",
+      "jvms-6.5.iconst_i",
+      "Push int constant",
+      "Push the int constant <i> (-1, 0, 1, 2, 3, 4 or 5) onto the operand stack."
+    ],
+    [
+      "iconst_4",
+      7,
+      "iconst_<i>",
+      "jvms-6.5.iconst_i",
+      "Push int constant",
+      "Push the int constant <i> (-1, 0, 1, 2, 3, 4 or 5) onto the operand stack."
+    ],
+    [
+      "iconst_5",
+      8,
+      "iconst_<i>",
+      "jvms-6.5.iconst_i",
+      "Push int constant",
+      "Push the int constant <i> (-1, 0, 1, 2, 3, 4 or 5) onto the operand stack."
+    ],
+    [
+      "idiv",
+      108,
+      "idiv",
+      "jvms-6.5.idiv",
+      "Divide int",
+      "Both value1 and value2 must be of type int. The values are popped from the operand stack. The int result is the value of the Java programming language expression value1 / value2 (JLS §15.17.2). The result is pushed onto the operand stack."
+    ],
+    [
+      "if_acmpeq",
+      165,
+      "if_acmp<cond>",
+      "jvms-6.5.if_acmp_cond",
+      "Branch if reference comparison succeeds",
+      "Both value1 and value2 must be of type reference. They are both popped from the operand stack and compared. The results of the comparison are as follows:"
+    ],
+    [
+      "if_acmpne",
+      166,
+      "if_acmp<cond>",
+      "jvms-6.5.if_acmp_cond",
+      "Branch if reference comparison succeeds",
+      "Both value1 and value2 must be of type reference. They are both popped from the operand stack and compared. The results of the comparison are as follows:"
+    ],
+    [
+      "if_icmpeq",
+      159,
+      "if_icmp<cond>",
+      "jvms-6.5.if_icmp_cond",
+      "Branch if int comparison succeeds",
+      "Both value1 and value2 must be of type int. They are both popped from the operand stack and compared. All comparisons are signed. The results of the comparison are as follows:"
+    ],
+    [
+      "if_icmpne",
+      160,
+      "if_icmp<cond>",
+      "jvms-6.5.if_icmp_cond",
+      "Branch if int comparison succeeds",
+      "Both value1 and value2 must be of type int. They are both popped from the operand stack and compared. All comparisons are signed. The results of the comparison are as follows:"
+    ],
+    [
+      "if_icmplt",
+      161,
+      "if_icmp<cond>",
+      "jvms-6.5.if_icmp_cond",
+      "Branch if int comparison succeeds",
+      "Both value1 and value2 must be of type int. They are both popped from the operand stack and compared. All comparisons are signed. The results of the comparison are as follows:"
+    ],
+    [
+      "if_icmpge",
+      162,
+      "if_icmp<cond>",
+      "jvms-6.5.if_icmp_cond",
+      "Branch if int comparison succeeds",
+      "Both value1 and value2 must be of type int. They are both popped from the operand stack and compared. All comparisons are signed. The results of the comparison are as follows:"
+    ],
+    [
+      "if_icmpgt",
+      163,
+      "if_icmp<cond>",
+      "jvms-6.5.if_icmp_cond",
+      "Branch if int comparison succeeds",
+      "Both value1 and value2 must be of type int. They are both popped from the operand stack and compared. All comparisons are signed. The results of the comparison are as follows:"
+    ],
+    [
+      "if_icmple",
+      164,
+      "if_icmp<cond>",
+      "jvms-6.5.if_icmp_cond",
+      "Branch if int comparison succeeds",
+      "Both value1 and value2 must be of type int. They are both popped from the operand stack and compared. All comparisons are signed. The results of the comparison are as follows:"
+    ],
+    [
+      "ifeq",
+      153,
+      "if<cond>",
+      "jvms-6.5.if_cond",
+      "Branch if int comparison with zero succeeds",
+      "The value must be of type int. It is popped from the operand stack and compared against zero. All comparisons are signed. The results of the comparisons are as follows:"
+    ],
+    [
+      "ifne",
+      154,
+      "if<cond>",
+      "jvms-6.5.if_cond",
+      "Branch if int comparison with zero succeeds",
+      "The value must be of type int. It is popped from the operand stack and compared against zero. All comparisons are signed. The results of the comparisons are as follows:"
+    ],
+    [
+      "iflt",
+      155,
+      "if<cond>",
+      "jvms-6.5.if_cond",
+      "Branch if int comparison with zero succeeds",
+      "The value must be of type int. It is popped from the operand stack and compared against zero. All comparisons are signed. The results of the comparisons are as follows:"
+    ],
+    [
+      "ifge",
+      156,
+      "if<cond>",
+      "jvms-6.5.if_cond",
+      "Branch if int comparison with zero succeeds",
+      "The value must be of type int. It is popped from the operand stack and compared against zero. All comparisons are signed. The results of the comparisons are as follows:"
+    ],
+    [
+      "ifgt",
+      157,
+      "if<cond>",
+      "jvms-6.5.if_cond",
+      "Branch if int comparison with zero succeeds",
+      "The value must be of type int. It is popped from the operand stack and compared against zero. All comparisons are signed. The results of the comparisons are as follows:"
+    ],
+    [
+      "ifle",
+      158,
+      "if<cond>",
+      "jvms-6.5.if_cond",
+      "Branch if int comparison with zero succeeds",
+      "The value must be of type int. It is popped from the operand stack and compared against zero. All comparisons are signed. The results of the comparisons are as follows:"
+    ],
+    [
+      "ifnonnull",
+      199,
+      "ifnonnull",
+      "jvms-6.5.ifnonnull",
+      "Branch if reference not null",
+      "The value must be of type reference. It is popped from the operand stack. If value is not null, the unsigned branchbyte1 and branchbyte2 are used to construct a signed 16-bit offset, where the offset is calculated to be (branchbyte1 << 8) | branchbyte2. Execution then proceeds at that offset from the address of the opcode of this ifnonnull instruction. The target address must be that of an opcode of an instruction within the method that contains this ifnonnull instruction."
+    ],
+    [
+      "ifnull",
+      198,
+      "ifnull",
+      "jvms-6.5.ifnull",
+      "Branch if reference is null",
+      "The value must of type reference. It is popped from the operand stack. If value is null, the unsigned branchbyte1 and branchbyte2 are used to construct a signed 16-bit offset, where the offset is calculated to be (branchbyte1 << 8) | branchbyte2. Execution then proceeds at that offset from the address of the opcode of this ifnull instruction. The target address must be that of an opcode of an instruction within the method that contains this ifnull instruction."
+    ],
+    [
+      "iinc",
+      132,
+      "iinc",
+      "jvms-6.5.iinc",
+      "Increment local variable by constant",
+      "The index is an unsigned byte that must be an index into the local variable array of the current frame (§2.6). The const is an immediate signed byte. The local variable at index must contain an int. The value const is first sign-extended to an int, and then the local variable at index is incremented by that amount."
+    ],
+    [
+      "iload",
+      21,
+      "iload",
+      "jvms-6.5.iload",
+      "Load int from local variable",
+      "The index is an unsigned byte that must be an index into the local variable array of the current frame (§2.6). The local variable at index must contain an int. The value of the local variable at index is pushed onto the operand stack."
+    ],
+    [
+      "iload_0",
+      26,
+      "iload_<n>",
+      "jvms-6.5.iload_n",
+      "Load int from local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The local variable at <n> must contain an int. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "iload_1",
+      27,
+      "iload_<n>",
+      "jvms-6.5.iload_n",
+      "Load int from local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The local variable at <n> must contain an int. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "iload_2",
+      28,
+      "iload_<n>",
+      "jvms-6.5.iload_n",
+      "Load int from local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The local variable at <n> must contain an int. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "iload_3",
+      29,
+      "iload_<n>",
+      "jvms-6.5.iload_n",
+      "Load int from local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The local variable at <n> must contain an int. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "imul",
+      104,
+      "imul",
+      "jvms-6.5.imul",
+      "Multiply int",
+      "Both value1 and value2 must be of type int. The values are popped from the operand stack. The int result is value1 * value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "ineg",
+      116,
+      "ineg",
+      "jvms-6.5.ineg",
+      "Negate int",
+      "The value must be of type int. It is popped from the operand stack. The int result is the arithmetic negation of value, -value. The result is pushed onto the operand stack."
+    ],
+    [
+      "instanceof",
+      193,
+      "instanceof",
+      "jvms-6.5.instanceof",
+      "Determine if object is of given type",
+      "The objectref, which must be of type reference, is popped from the operand stack. The unsigned indexbyte1 and indexbyte2 are used to construct an index into the run-time constant pool of the current class (§2.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The run-time constant pool entry at the index must be a symbolic reference to a class, array, or interface type."
+    ],
+    [
+      "invokedynamic",
+      186,
+      "invokedynamic",
+      "jvms-6.5.invokedynamic",
+      "Invoke a dynamically-computed call site",
+      "First, the unsigned indexbyte1 and indexbyte2 are used to construct an index into the run-time constant pool of the current class (§2.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The run-time constant pool entry at the index must be a symbolic reference to a dynamically-computed call site (§5.1). The values of the third and fourth operand bytes must always be zero."
+    ],
+    [
+      "invokeinterface",
+      185,
+      "invokeinterface",
+      "jvms-6.5.invokeinterface",
+      "Invoke interface method",
+      "The unsigned indexbyte1 and indexbyte2 are used to construct an index into the run-time constant pool of the current class (§2.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The run-time constant pool entry at the index must be a symbolic reference to an interface method (§5.1), which gives the name and descriptor (§4.3.3) of the interface method as well as a symbolic reference to the interface in which the interface method is to be found. The named interface method is resolved (§5.4.3.4)."
+    ],
+    [
+      "invokespecial",
+      183,
+      "invokespecial",
+      "jvms-6.5.invokespecial",
+      "Invoke instance method; direct invocation of instance initialization methods and methods of the current class and its supertypes",
+      "The unsigned indexbyte1 and indexbyte2 are used to construct an index into the run-time constant pool of the current class (§2.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The run-time constant pool entry at the index must be a symbolic reference to a method or an interface method (§5.1), which gives the name and descriptor (§4.3.3) of the method or interface method as well as a symbolic reference to the class or interface in which the method or interface method is to be found. The named method is resolved (§5.4.3.3, §5.4.3.4)."
+    ],
+    [
+      "invokestatic",
+      184,
+      "invokestatic",
+      "jvms-6.5.invokestatic",
+      "Invoke a class (static) method",
+      "The unsigned indexbyte1 and indexbyte2 are used to construct an index into the run-time constant pool of the current class (§2.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The run-time constant pool entry at the index must be a symbolic reference to a method or an interface method (§5.1), which gives the name and descriptor (§4.3.3) of the method or interface method as well as a symbolic reference to the class or interface in which the method or interface method is to be found. The named method is resolved (§5.4.3.3, §5.4.3.4)."
+    ],
+    [
+      "invokevirtual",
+      182,
+      "invokevirtual",
+      "jvms-6.5.invokevirtual",
+      "Invoke instance method; dispatch based on class",
+      "The unsigned indexbyte1 and indexbyte2 are used to construct an index into the run-time constant pool of the current class (§2.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The run-time constant pool entry at the index must be a symbolic reference to a method (§5.1), which gives the name and descriptor (§4.3.3) of the method as well as a symbolic reference to the class in which the method is to be found. The named method is resolved (§5.4.3.3)."
+    ],
+    [
+      "ior",
+      128,
+      "ior",
+      "jvms-6.5.ior",
+      "Bitwise OR int",
+      "Both value1 and value2 must be of type int. They are popped from the operand stack. An int result is calculated by taking the bitwise inclusive OR of value1 and value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "irem",
+      112,
+      "irem",
+      "jvms-6.5.irem",
+      "Remainder int",
+      "Both value1 and value2 must be of type int. The values are popped from the operand stack. The int result is value1 - (value1 / value2) * value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "ireturn",
+      172,
+      "ireturn",
+      "jvms-6.5.ireturn",
+      "Return int from method",
+      "The current method must have return type boolean, byte, char, short, or int. The value must be of type int. If the current method is a synchronized method, the monitor entered or reentered on invocation of the method is updated and possibly exited as if by execution of a monitorexit instruction (§monitorexit) in the current thread. If no exception is thrown, value is popped from the operand stack of the current frame (§2.6) and pushed onto the operand stack of the frame of the invoker. Any other values on the operand stack of the current method are discarded."
+    ],
+    [
+      "ishl",
+      120,
+      "ishl",
+      "jvms-6.5.ishl",
+      "Shift left int",
+      "Both value1 and value2 must be of type int. The values are popped from the operand stack. An int result is calculated by shifting value1 left by s bit positions, where s is the value of the low 5 bits of value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "ishr",
+      122,
+      "ishr",
+      "jvms-6.5.ishr",
+      "Arithmetic shift right int",
+      "Both value1 and value2 must be of type int. The values are popped from the operand stack. An int result is calculated by shifting value1 right by s bit positions, with sign extension, where s is the value of the low 5 bits of value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "istore",
+      54,
+      "istore",
+      "jvms-6.5.istore",
+      "Store int into local variable",
+      "The index is an unsigned byte that must be an index into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type int. It is popped from the operand stack, and the value of the local variable at index is set to value."
+    ],
+    [
+      "istore_0",
+      59,
+      "istore_<n>",
+      "jvms-6.5.istore_n",
+      "Store int into local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type int. It is popped from the operand stack, and the value of the local variable at <n> is set to value."
+    ],
+    [
+      "istore_1",
+      60,
+      "istore_<n>",
+      "jvms-6.5.istore_n",
+      "Store int into local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type int. It is popped from the operand stack, and the value of the local variable at <n> is set to value."
+    ],
+    [
+      "istore_2",
+      61,
+      "istore_<n>",
+      "jvms-6.5.istore_n",
+      "Store int into local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type int. It is popped from the operand stack, and the value of the local variable at <n> is set to value."
+    ],
+    [
+      "istore_3",
+      62,
+      "istore_<n>",
+      "jvms-6.5.istore_n",
+      "Store int into local variable",
+      "The <n> must be an index into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type int. It is popped from the operand stack, and the value of the local variable at <n> is set to value."
+    ],
+    [
+      "isub",
+      100,
+      "isub",
+      "jvms-6.5.isub",
+      "Subtract int",
+      "Both value1 and value2 must be of type int. The values are popped from the operand stack. The int result is value1 - value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "iushr",
+      124,
+      "iushr",
+      "jvms-6.5.iushr",
+      "Logical shift right int",
+      "Both value1 and value2 must be of type int. The values are popped from the operand stack. An int result is calculated by shifting value1 right by s bit positions, with zero extension, where s is the value of the low 5 bits of value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "ixor",
+      130,
+      "ixor",
+      "jvms-6.5.ixor",
+      "Bitwise XOR int",
+      "Both value1 and value2 must be of type int. They are popped from the operand stack. An int result is calculated by taking the bitwise exclusive OR of value1 and value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "jsr",
+      168,
+      "jsr",
+      "jvms-6.5.jsr",
+      "Jump subroutine",
+      "The address of the opcode of the instruction immediately following this jsr instruction is pushed onto the operand stack as a value of type returnAddress. The unsigned branchbyte1 and branchbyte2 are used to construct a signed 16-bit offset, where the offset is (branchbyte1 << 8) | branchbyte2. Execution proceeds at that offset from the address of this jsr instruction. The target address must be that of an opcode of an instruction within the method that contains this jsr instruction."
+    ],
+    [
+      "jsr_w",
+      201,
+      "jsr_w",
+      "jvms-6.5.jsr_w",
+      "Jump subroutine (wide index)",
+      "The address of the opcode of the instruction immediately following this jsr_w instruction is pushed onto the operand stack as a value of type returnAddress. The unsigned branchbyte1, branchbyte2, branchbyte3, and branchbyte4 are used to construct a signed 32-bit offset, where the offset is (branchbyte1 << 24) | (branchbyte2 << 16) | (branchbyte3 << 8) | branchbyte4. Execution proceeds at that offset from the address of this jsr_w instruction. The target address must be that of an opcode of an instruction within the method that contains this jsr_w instruction."
+    ],
+    [
+      "l2d",
+      138,
+      "l2d",
+      "jvms-6.5.l2d",
+      "Convert long to double",
+      "The value on the top of the operand stack must be of type long. It is popped from the operand stack and converted to a double result using the round to nearest rounding policy (§2.8). The result is pushed onto the operand stack."
+    ],
+    [
+      "l2f",
+      137,
+      "l2f",
+      "jvms-6.5.l2f",
+      "Convert long to float",
+      "The value on the top of the operand stack must be of type long. It is popped from the operand stack and converted to a float result using the round to nearest rounding policy (§2.8). The result is pushed onto the operand stack."
+    ],
+    [
+      "l2i",
+      136,
+      "l2i",
+      "jvms-6.5.l2i",
+      "Convert long to int",
+      "The value on the top of the operand stack must be of type long. It is popped from the operand stack and converted to an int result by taking the low-order 32 bits of the long value and discarding the high-order 32 bits. The result is pushed onto the operand stack."
+    ],
+    [
+      "ladd",
+      97,
+      "ladd",
+      "jvms-6.5.ladd",
+      "Add long",
+      "Both value1 and value2 must be of type long. The values are popped from the operand stack. The long result is value1 + value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "laload",
+      47,
+      "laload",
+      "jvms-6.5.laload",
+      "Load long from array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type long. The index must be of type int. Both arrayref and index are popped from the operand stack. The long value in the component of the array at index is retrieved and pushed onto the operand stack."
+    ],
+    [
+      "land",
+      127,
+      "land",
+      "jvms-6.5.land",
+      "Bitwise AND long",
+      "Both value1 and value2 must be of type long. They are popped from the operand stack. A long result is calculated by taking the bitwise AND of value1 and value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "lastore",
+      80,
+      "lastore",
+      "jvms-6.5.lastore",
+      "Store into long array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type long. The index must be of type int, and value must be of type long. The arrayref, index, and value are popped from the operand stack. The long value is stored as the component of the array indexed by index."
+    ],
+    [
+      "lcmp",
+      148,
+      "lcmp",
+      "jvms-6.5.lcmp",
+      "Compare long",
+      "Both value1 and value2 must be of type long. They are both popped from the operand stack, and a signed integer comparison is performed. If value1 is greater than value2, the int value 1 is pushed onto the operand stack. If value1 is equal to value2, the int value 0 is pushed onto the operand stack. If value1 is less than value2, the int value -1 is pushed onto the operand stack."
+    ],
+    [
+      "lconst_0",
+      9,
+      "lconst_<l>",
+      "jvms-6.5.lconst_l",
+      "Push long constant",
+      "Push the long constant <l> (0 or 1) onto the operand stack."
+    ],
+    [
+      "lconst_1",
+      10,
+      "lconst_<l>",
+      "jvms-6.5.lconst_l",
+      "Push long constant",
+      "Push the long constant <l> (0 or 1) onto the operand stack."
+    ],
+    [
+      "ldc",
+      18,
+      "ldc",
+      "jvms-6.5.ldc",
+      "Push item from run-time constant pool",
+      "The index is an unsigned byte that must be a valid index into the run-time constant pool of the current class (§2.5.5). The run-time constant pool entry at index must be loadable (§5.1), and not any of the following:"
+    ],
+    [
+      "ldc_w",
+      19,
+      "ldc_w",
+      "jvms-6.5.ldc_w",
+      "Push item from run-time constant pool (wide index)",
+      "The unsigned indexbyte1 and indexbyte2 are assembled into an unsigned 16-bit index into the run-time constant pool of the current class (§2.5.5), where the value of the index is calculated as (indexbyte1 << 8) | indexbyte2. The index must be a valid index into the run-time constant pool of the current class. The run-time constant pool entry at the index must be loadable (§5.1), and not any of the following:"
+    ],
+    [
+      "ldc2_w",
+      20,
+      "ldc2_w",
+      "jvms-6.5.ldc2_w",
+      "Push long or double from run-time constant pool (wide index)",
+      "The unsigned indexbyte1 and indexbyte2 are assembled into an unsigned 16-bit index into the run-time constant pool of the current class (§2.5.5), where the value of the index is calculated as (indexbyte1 << 8) | indexbyte2. The index must be a valid index into the run-time constant pool of the current class. The run-time constant pool entry at the index must be loadable (§5.1), and in particular one of the following:"
+    ],
+    [
+      "ldiv",
+      109,
+      "ldiv",
+      "jvms-6.5.ldiv",
+      "Divide long",
+      "Both value1 and value2 must be of type long. The values are popped from the operand stack. The long result is the value of the Java programming language expression value1 / value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "lload",
+      22,
+      "lload",
+      "jvms-6.5.lload",
+      "Load long from local variable",
+      "The index is an unsigned byte. Both index and index+1 must be indices into the local variable array of the current frame (§2.6). The local variable at index must contain a long. The value of the local variable at index is pushed onto the operand stack."
+    ],
+    [
+      "lload_0",
+      30,
+      "lload_<n>",
+      "jvms-6.5.lload_n",
+      "Load long from local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The local variable at <n> must contain a long. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "lload_1",
+      31,
+      "lload_<n>",
+      "jvms-6.5.lload_n",
+      "Load long from local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The local variable at <n> must contain a long. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "lload_2",
+      32,
+      "lload_<n>",
+      "jvms-6.5.lload_n",
+      "Load long from local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The local variable at <n> must contain a long. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "lload_3",
+      33,
+      "lload_<n>",
+      "jvms-6.5.lload_n",
+      "Load long from local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The local variable at <n> must contain a long. The value of the local variable at <n> is pushed onto the operand stack."
+    ],
+    [
+      "lmul",
+      105,
+      "lmul",
+      "jvms-6.5.lmul",
+      "Multiply long",
+      "Both value1 and value2 must be of type long. The values are popped from the operand stack. The long result is value1 * value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "lneg",
+      117,
+      "lneg",
+      "jvms-6.5.lneg",
+      "Negate long",
+      "The value must be of type long. It is popped from the operand stack. The long result is the arithmetic negation of value, -value. The result is pushed onto the operand stack."
+    ],
+    [
+      "lookupswitch",
+      171,
+      "lookupswitch",
+      "jvms-6.5.lookupswitch",
+      "Access jump table by key match and jump",
+      "A lookupswitch is a variable-length instruction. Immediately after the lookupswitch opcode, between zero and three bytes must act as padding, such that defaultbyte1 begins at an address that is a multiple of four bytes from the start of the current method (the opcode of its first instruction). Immediately after the padding follow a series of signed 32-bit values: default, npairs, and then npairs pairs of signed 32-bit values. The npairs must be greater than or equal to 0. Each of the npairs pairs consists of an int match and a signed 32-bit offset. Each of these signed 32-bit values is constructed from four unsigned bytes as (byte1 << 24) | (byte2 << 16) | (byte3 << 8) | byte4."
+    ],
+    [
+      "lor",
+      129,
+      "lor",
+      "jvms-6.5.lor",
+      "Bitwise OR long",
+      "Both value1 and value2 must be of type long. They are popped from the operand stack. A long result is calculated by taking the bitwise inclusive OR of value1 and value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "lrem",
+      113,
+      "lrem",
+      "jvms-6.5.lrem",
+      "Remainder long",
+      "Both value1 and value2 must be of type long. The values are popped from the operand stack. The long result is value1 - (value1 / value2) * value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "lreturn",
+      173,
+      "lreturn",
+      "jvms-6.5.lreturn",
+      "Return long from method",
+      "The current method must have return type long. The value must be of type long. If the current method is a synchronized method, the monitor entered or reentered on invocation of the method is updated and possibly exited as if by execution of a monitorexit instruction (§monitorexit) in the current thread. If no exception is thrown, value is popped from the operand stack of the current frame (§2.6) and pushed onto the operand stack of the frame of the invoker. Any other values on the operand stack of the current method are discarded."
+    ],
+    [
+      "lshl",
+      121,
+      "lshl",
+      "jvms-6.5.lshl",
+      "Shift left long",
+      "The value1 must be of type long, and value2 must be of type int. The values are popped from the operand stack. A long result is calculated by shifting value1 left by s bit positions, where s is the low 6 bits of value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "lshr",
+      123,
+      "lshr",
+      "jvms-6.5.lshr",
+      "Arithmetic shift right long",
+      "The value1 must be of type long, and value2 must be of type int. The values are popped from the operand stack. A long result is calculated by shifting value1 right by s bit positions, with sign extension, where s is the value of the low 6 bits of value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "lstore",
+      55,
+      "lstore",
+      "jvms-6.5.lstore",
+      "Store long into local variable",
+      "The index is an unsigned byte. Both index and index+1 must be indices into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type long. It is popped from the operand stack, and the local variables at index and index+1 are set to value."
+    ],
+    [
+      "lstore_0",
+      63,
+      "lstore_<n>",
+      "jvms-6.5.lstore_n",
+      "Store long into local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type long. It is popped from the operand stack, and the local variables at <n> and <n>+1 are set to value."
+    ],
+    [
+      "lstore_1",
+      64,
+      "lstore_<n>",
+      "jvms-6.5.lstore_n",
+      "Store long into local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type long. It is popped from the operand stack, and the local variables at <n> and <n>+1 are set to value."
+    ],
+    [
+      "lstore_2",
+      65,
+      "lstore_<n>",
+      "jvms-6.5.lstore_n",
+      "Store long into local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type long. It is popped from the operand stack, and the local variables at <n> and <n>+1 are set to value."
+    ],
+    [
+      "lstore_3",
+      66,
+      "lstore_<n>",
+      "jvms-6.5.lstore_n",
+      "Store long into local variable",
+      "Both <n> and <n>+1 must be indices into the local variable array of the current frame (§2.6). The value on the top of the operand stack must be of type long. It is popped from the operand stack, and the local variables at <n> and <n>+1 are set to value."
+    ],
+    [
+      "lsub",
+      101,
+      "lsub",
+      "jvms-6.5.lsub",
+      "Subtract long",
+      "Both value1 and value2 must be of type long. The values are popped from the operand stack. The long result is value1 - value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "lushr",
+      125,
+      "lushr",
+      "jvms-6.5.lushr",
+      "Logical shift right long",
+      "The value1 must be of type long, and value2 must be of type int. The values are popped from the operand stack. A long result is calculated by shifting value1 right logically by s bit positions, with zero extension, where s is the value of the low 6 bits of value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "lxor",
+      131,
+      "lxor",
+      "jvms-6.5.lxor",
+      "Bitwise XOR long",
+      "Both value1 and value2 must be of type long. They are popped from the operand stack. A long result is calculated by taking the bitwise exclusive OR of value1 and value2. The result is pushed onto the operand stack."
+    ],
+    [
+      "monitorenter",
+      194,
+      "monitorenter",
+      "jvms-6.5.monitorenter",
+      "Enter monitor for object",
+      "The objectref must be of type reference."
+    ],
+    [
+      "monitorexit",
+      195,
+      "monitorexit",
+      "jvms-6.5.monitorexit",
+      "Exit monitor for object",
+      "The objectref must be of type reference."
+    ],
+    [
+      "multianewarray",
+      197,
+      "multianewarray",
+      "jvms-6.5.multianewarray",
+      "Create new multidimensional array",
+      "The dimensions operand is an unsigned byte that must be greater than or equal to 1. It represents the number of dimensions of the array to be created. The operand stack must contain dimensions values. Each such value represents the number of components in a dimension of the array to be created, must be of type int, and must be non-negative. The count1 is the desired length in the first dimension, count2 in the second, etc."
+    ],
+    [
+      "new",
+      187,
+      "new",
+      "jvms-6.5.new",
+      "Create new object",
+      "The unsigned indexbyte1 and indexbyte2 are used to construct an index into the run-time constant pool of the current class (§2.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The run-time constant pool entry at the index must be a symbolic reference to a class or interface type. The named class or interface type is resolved (§5.4.3.1) and should result in a class type. Memory for a new instance of that class is allocated from the garbage-collected heap, and the instance variables of the new object are initialized to their default initial values (§2.3, §2.4). The objectref, a reference to the instance, is pushed onto the operand stack."
+    ],
+    [
+      "newarray",
+      188,
+      "newarray",
+      "jvms-6.5.newarray",
+      "Create new array",
+      "The count must be of type int. It is popped off the operand stack. The count represents the number of elements in the array to be created."
+    ],
+    ["nop", 0, "nop", "jvms-6.5.nop", "Do nothing", "Do nothing."],
+    [
+      "pop",
+      87,
+      "pop",
+      "jvms-6.5.pop",
+      "Pop the top operand stack value",
+      "Pop the top value from the operand stack."
+    ],
+    [
+      "pop2",
+      88,
+      "pop2",
+      "jvms-6.5.pop2",
+      "Pop the top one or two operand stack values",
+      "Pop the top one or two values from the operand stack."
+    ],
+    [
+      "putfield",
+      181,
+      "putfield",
+      "jvms-6.5.putfield",
+      "Set field in object",
+      "The unsigned indexbyte1 and indexbyte2 are used to construct an index into the run-time constant pool of the current class (§2.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The run-time constant pool entry at the index must be a symbolic reference to a field (§5.1), which gives the name and descriptor of the field as well as a symbolic reference to the class in which the field is to be found. The referenced field is resolved (§5.4.3.2)."
+    ],
+    [
+      "putstatic",
+      179,
+      "putstatic",
+      "jvms-6.5.putstatic",
+      "Set static field in class",
+      "The unsigned indexbyte1 and indexbyte2 are used to construct an index into the run-time constant pool of the current class (§2.6), where the value of the index is (indexbyte1 << 8) | indexbyte2. The run-time constant pool entry at the index must be a symbolic reference to a field (§5.1), which gives the name and descriptor of the field as well as a symbolic reference to the class or interface in which the field is to be found. The referenced field is resolved (§5.4.3.2)."
+    ],
+    [
+      "ret",
+      169,
+      "ret",
+      "jvms-6.5.ret",
+      "Return from subroutine",
+      "The index is an unsigned byte between 0 and 255, inclusive. The local variable at index in the current frame (§2.6) must contain a value of type returnAddress. The contents of the local variable are written into the Java Virtual Machine's pc register, and execution continues there."
+    ],
+    [
+      "return",
+      177,
+      "return",
+      "jvms-6.5.return",
+      "Return void from method",
+      "The current method must have return type void. If the current method is a synchronized method, the monitor entered or reentered on invocation of the method is updated and possibly exited as if by execution of a monitorexit instruction (§monitorexit) in the current thread. If no exception is thrown, any values on the operand stack of the current frame (§2.6) are discarded."
+    ],
+    [
+      "saload",
+      53,
+      "saload",
+      "jvms-6.5.saload",
+      "Load short from array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type short. The index must be of type int. Both arrayref and index are popped from the operand stack. The component of the array at index is retrieved and sign-extended to an int value. That value is pushed onto the operand stack."
+    ],
+    [
+      "sastore",
+      86,
+      "sastore",
+      "jvms-6.5.sastore",
+      "Store into short array",
+      "The arrayref must be of type reference and must refer to an array whose components are of type short. Both index and value must be of type int. The arrayref, index, and value are popped from the operand stack. The int value is truncated to a short and stored as the component of the array indexed by index."
+    ],
+    [
+      "sipush",
+      17,
+      "sipush",
+      "jvms-6.5.sipush",
+      "Push short",
+      "The immediate unsigned byte1 and byte2 values are assembled into an intermediate short, where the value of the short is (byte1 << 8) | byte2. The intermediate value is then sign-extended to an int value. That value is pushed onto the operand stack."
+    ],
+    [
+      "swap",
+      95,
+      "swap",
+      "jvms-6.5.swap",
+      "Swap the top two operand stack values",
+      "Swap the top two values on the operand stack."
+    ],
+    [
+      "tableswitch",
+      170,
+      "tableswitch",
+      "jvms-6.5.tableswitch",
+      "Access jump table by index and jump",
+      "A tableswitch is a variable-length instruction. Immediately after the tableswitch opcode, between zero and three bytes must act as padding, such that defaultbyte1 begins at an address that is a multiple of four bytes from the start of the current method (the opcode of its first instruction). Immediately after the padding are bytes constituting three signed 32-bit values: default, low, and high. Immediately following are bytes constituting a series of high - low + 1 signed 32-bit offsets. The value low must be less than or equal to high. The high - low + 1 signed 32-bit offsets are treated as a 0-based jump table. Each of these signed 32-bit values is constructed as (byte1 << 24) | (byte2 <<  …"
+    ],
+    [
+      "wide",
+      196,
+      "wide",
+      "jvms-6.5.wide",
+      "Extend local variable index by additional bytes",
+      "The wide instruction modifies the behavior of another instruction. It takes one of two formats, depending on the instruction being modified. The first form of the wide instruction modifies one of the instructions iload, fload, aload, lload, dload, istore, fstore, astore, lstore, dstore, or ret (§iload, §fload, §aload, §lload, §dload, §istore, §fstore, §astore, §lstore, §dstore, §ret). The second form applies only to the iinc instruction (§iinc)."
+    ]
+  ],
+  "majorMin": 45,
+  "majorMax": 71,
+  "classVersions": [
+    ["1.0.2", "May 1996", 45, 45],
+    ["1.1", "February 1997", 45, 45],
+    ["1.2", "December 1998", 45, 46],
+    ["1.3", "May 2000", 45, 47],
+    ["1.4", "February 2002", 45, 48],
+    ["5.0", "September 2004", 45, 49],
+    ["6", "December 2006", 45, 50],
+    ["7", "July 2011", 45, 51],
+    ["8", "March 2014", 45, 52],
+    ["9", "September 2017", 45, 53],
+    ["10", "March 2018", 45, 54],
+    ["11", "September 2018", 45, 55],
+    ["12", "March 2019", 45, 56],
+    ["13", "September 2019", 45, 57],
+    ["14", "March 2020", 45, 58],
+    ["15", "September 2020", 45, 59],
+    ["16", "March 2021", 45, 60],
+    ["17", "September 2021", 45, 61],
+    ["18", "March 2022", 45, 62],
+    ["19", "September 2022", 45, 63],
+    ["20", "March 2023", 45, 64],
+    ["21", "September 2023", 45, 65],
+    ["22", "March 2024", 45, 66],
+    ["23", "September 2024", 45, 67],
+    ["24", "March 2025", 45, 68],
+    ["25", "September 2025", 45, 69],
+    ["26", "March 2026", 45, 70],
+    ["27", "September 2026", 45, 71]
+  ],
+  "releases": [
+    [28, "in development"],
+    [27, "GA 2026/09/15"],
+    [26, "GA 2026/03/17"],
+    [25, "GA 2025/09/16"],
+    [24, "GA 2025/03/18"],
+    [23, "GA 2024/09/17"],
+    [22, "GA 2024/03/19"],
+    [21, "GA 2023/09/19"],
+    [20, "GA 2023/03/21"],
+    [19, "GA 2022/09/20"],
+    [18, "GA 2022/03/22"],
+    [17, "GA 2021/09/14"],
+    [16, "GA 2021/03/16"],
+    [15, "GA 2020/09/15"],
+    [14, "GA 2020/03/17"],
+    [13, "GA 2019/09/17"],
+    [12, "GA 2019/03/19"],
+    [11, "GA 2018/09/25"],
+    [10, "GA 2018/03/20"]
+  ],
+  "jeps": {
+    "10": [
+      [286, "Local-Variable Type Inference"],
+      [
+        296,
+        "Consolidate the JDK Forest into a Single Repository"
+      ],
+      [304, "Garbage-Collector Interface"],
+      [307, "Parallel Full GC for G1"],
+      [310, "Application Class-Data Sharing"],
+      [312, "Thread-Local Handshakes"],
+      [
+        313,
+        "Remove the Native-Header Generation Tool (javah)"
+      ],
+      [
+        314,
+        "Additional Unicode Language-Tag Extensions"
+      ],
+      [
+        316,
+        "Heap Allocation on Alternative Memory Devices"
+      ],
+      [317, "Experimental Java-Based JIT Compiler"],
+      [319, "Root Certificates"],
+      [322, "Time-Based Release Versioning"]
+    ],
+    "14": [
+      [
+        305,
+        "Pattern Matching for instanceof (Preview)"
+      ],
+      [343, "Packaging Tool (Incubator)"],
+      [345, "NUMA-Aware Memory Allocation for G1"],
+      [349, "JFR Event Streaming"],
+      [352, "Non-Volatile Mapped Byte Buffers"],
+      [358, "Helpful NullPointerExceptions"],
+      [359, "Records (Preview)"],
+      [361, "Switch Expressions (Standard)"],
+      [362, "Deprecate the Solaris and SPARC Ports"],
+      [
+        363,
+        "Remove the Concurrent Mark Sweep (CMS) Garbage Collector"
+      ],
+      [364, "ZGC on macOS"],
+      [365, "ZGC on Windows"],
+      [
+        366,
+        "Deprecate the ParallelScavenge + SerialOld GC Combination"
+      ],
+      [367, "Remove the Pack200 Tools and API"],
+      [368, "Text Blocks (Second Preview)"],
+      [370, "Foreign-Memory Access API (Incubator)"]
+    ],
+    "15": [
+      [
+        339,
+        "Edwards-Curve Digital Signature Algorithm (EdDSA)"
+      ],
+      [360, "Sealed Classes (Preview)"],
+      [371, "Hidden Classes"],
+      [372, "Remove the Nashorn JavaScript Engine"],
+      [
+        373,
+        "Reimplement the Legacy DatagramSocket API"
+      ],
+      [374, "Disable and Deprecate Biased Locking"],
+      [
+        375,
+        "Pattern Matching for instanceof (Second Preview)"
+      ],
+      [
+        377,
+        "ZGC: A Scalable Low-Latency Garbage Collector"
+      ],
+      [378, "Text Blocks"],
+      [
+        379,
+        "Shenandoah: A Low-Pause-Time Garbage Collector"
+      ],
+      [381, "Remove the Solaris and SPARC Ports"],
+      [
+        383,
+        "Foreign-Memory Access API (Second Incubator)"
+      ],
+      [384, "Records (Second Preview)"],
+      [385, "Deprecate RMI Activation for Removal"]
+    ],
+    "16": [
+      [338, "Vector API (Incubator)"],
+      [347, "Enable C++14 Language Features"],
+      [357, "Migrate from Mercurial to Git"],
+      [369, "Migrate to GitHub"],
+      [376, "ZGC: Concurrent Thread-Stack Processing"],
+      [380, "Unix-Domain Socket Channels"],
+      [386, "Alpine Linux Port"],
+      [387, "Elastic Metaspace"],
+      [388, "Windows/AArch64 Port"],
+      [389, "Foreign Linker API (Incubator)"],
+      [390, "Warnings for Value-Based Classes"],
+      [392, "Packaging Tool"],
+      [
+        393,
+        "Foreign-Memory Access API (Third Incubator)"
+      ],
+      [394, "Pattern Matching for instanceof"],
+      [395, "Records"],
+      [
+        396,
+        "Strongly Encapsulate JDK Internals by Default"
+      ],
+      [397, "Sealed Classes (Second Preview)"]
+    ],
+    "21": [
+      [430, "String Templates (Preview)"],
+      [431, "Sequenced Collections"],
+      [439, "Generational ZGC"],
+      [440, "Record Patterns"],
+      [441, "Pattern Matching for switch"],
+      [
+        442,
+        "Foreign Function & Memory API (Third Preview)"
+      ],
+      [
+        443,
+        "Unnamed Patterns and Variables (Preview)"
+      ],
+      [444, "Virtual Threads"],
+      [
+        445,
+        "Unnamed Classes and Instance Main Methods (Preview)"
+      ],
+      [446, "Scoped Values (Preview)"],
+      [448, "Vector API (Sixth Incubator)"],
+      [
+        449,
+        "Deprecate the Windows 32-bit x86 Port for Removal"
+      ],
+      [
+        451,
+        "Prepare to Disallow the Dynamic Loading of Agents"
+      ],
+      [452, "Key Encapsulation Mechanism API"],
+      [453, "Structured Concurrency (Preview)"]
+    ],
+    "27": [
+      [
+        523,
+        "Make G1 the Default Garbage Collector in All Environments"
+      ],
+      [
+        527,
+        "Post-Quantum Hybrid Key Exchange for TLS 1.3"
+      ],
+      [531, "Lazy Constants (Third Preview)"],
+      [
+        532,
+        "Primitive Types in Patterns, instanceof, and switch (Fifth Preview)"
+      ],
+      [
+        533,
+        "Structured Concurrency (Seventh Preview)"
+      ],
+      [534, "Compact Object Headers by Default"],
+      [536, "JFR In-Process Data Redaction"],
+      [537, "Vector API (Twelfth Incubator)"],
+      [
+        538,
+        "PEM Encodings of Cryptographic Objects (Third Preview)"
+      ]
+    ],
+    "28": [
+      [543, "Structured Concurrency"],
+      [545, "Faster Startup and Warmup with ZGC"],
+      [546, "Adaptive Heap Sizing for ZGC"],
+      [401, "Value Objects (Preview)"],
+      [
+        535,
+        "Shenandoah GC: Generational Mode by Default"
+      ],
+      [
+        539,
+        "Strict Field Initialization in the JVM (Preview)"
+      ],
+      [540, "Simple JSON API (Incubator)"],
+      [
+        541,
+        "Deprecate the macOS/x64 Port for Removal"
+      ],
+      [542, "PEM Encodings of Cryptographic Objects"],
+      [544, "Ahead-of-Time Code Compilation"]
+    ]
+  },
+  "featureJeps": [
+    ["var", 10, 286, "Local-Variable Type Inference", true],
+    ["switchArrow", 14, 361, "Switch Expressions (Standard)", true],
+    ["textBlock", 15, 378, "Text Blocks", true],
+    ["record", 16, 395, "Records", true],
+    ["instanceofPattern", 16, 394, "Pattern Matching for instanceof", true],
+    ["switchPattern", 21, 441, "Pattern Matching for switch", true]
+  ],
+  "mavenLatest": "4.0.0-rc-7",
+  "mavenLatestStable": "3.10.0",
+  "mavenVersions": 90,
+  "deps": [
+    ["com.microsoft.sqlserver", "mssql-jdbc", "13.6.0.jre11", "13.6.0.jre11", "13.6.0.jre11", "20260910112315"],
+    ["com.microsoft.sqlserver", "mssql-jdbc_auth", "13.6.0.x64", "13.6.0.x64", "13.6.0.x86", "20260910112312"],
+    ["com.zaxxer", "HikariCP", "7.1.0", "7.1.0", "7.1.0", "20260614185921"],
+    ["com.fasterxml.jackson.core", "jackson-databind", "2.22.3", "2.22.3", "2.22.3", "20260921210639"],
+    ["com.microsoft.azure", "msal4j", "1.26.0", "1.26.0", "1.30.0-beta", "20260821165719"],
+    ["org.eclipse.angus", "angus-mail", "2.0.4", "2.0.5", "2.1.0-M1", "20250923081138"],
+    ["org.slf4j", "slf4j-nop", "2.0.17", "2.0.20", "2.1.0-alpha1", "20260922145702"]
+  ],
+  "javaManVersion": 27,
+  "javaOptions": {
+    "--add-modules": "Specifies the root modules to resolve in addition to the initial module. module can also be ALL-DEFAULT, ALL-SYSTEM, and ALL-MODULE-PATH.",
+    "--enable-native-access": "Native access involves access to code or data outside the Java runtime. This is generally unsafe and, if done incorrectly, might crash the JVM or result in memory corruption. Native access can occur as a result of calling a method that is either restricted, or native. This option allows code in the specified modules to perform native access. Native access occurring in a module that has not been explicitly enabled is deemed illegal.",
+    "-verbose:class": "Displays information about each loaded class.",
+    "-Xint": "Runs the application in interpreted-only mode. Compilation to native code is disabled, and all bytecode is executed by the interpreter. The performance benefits offered by the just-in-time (JIT) compiler aren't present in this mode.",
+    "-XX:-TieredCompilation": "Disables the use of tiered compilation. By default, this option is enabled.",
+    "-Xshare:": "Sets the class data sharing (CDS) mode."
+  },
+  "sources": [
+    ["specs", "Java 仕様書の索引 (JLS / JVMS)", "https://docs.oracle.com/javase/specs/", true, 21, "JVMS se7〜se27"],
+    [
+      "jvms6",
+      "JVMS 第 6 章 命令セット",
+      "https://docs.oracle.com/javase/specs/jvms/se27/html/jvms-6.html",
+      true,
+      202,
+      "命令 202 個 (se27)"
+    ],
+    [
+      "jvms4",
+      "JVMS 第 4 章 class ファイル (major の範囲)",
+      "https://docs.oracle.com/javase/specs/jvms/se27/html/jvms-4.html",
+      true,
+      1,
+      "major 45〜71"
+    ],
+    [
+      "jvms1",
+      "JVMS 表 1.2-A Java SE と major の対応",
+      "https://docs.oracle.com/javase/specs/jvms/se27/html/jvms-1.html",
+      true,
+      28,
+      "28 行"
+    ],
+    ["openjdk", "OpenJDK JDK プロジェクト (リリース一覧)", "https://openjdk.org/projects/jdk/", true, 19, "GA 27 / 開発中 28"],
+    ["jeps", "OpenJDK 各リリースの JEP 一覧", "https://openjdk.org/projects/jdk/{N}/", true, 93, "7 リリース分・JEP 93 件"],
+    [
+      "maven",
+      "Maven Central: apache-maven",
+      "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/maven-metadata.xml",
+      true,
+      90,
+      "最新 4.0.0-rc-7 / 安定版 3.10.0"
+    ],
+    [
+      "deps",
+      "Maven Central: 題材の依存の maven-metadata.xml",
+      "https://repo.maven.apache.org/maven2/{groupId}/{artifactId}/maven-metadata.xml",
+      true,
+      7,
+      "7 / 7 件"
+    ],
+    [
+      "javaman",
+      "java ランチャーのオプション (man ページ)",
+      "https://docs.oracle.com/en/java/javase/27/docs/specs/man/java.html",
+      true,
+      6,
+      "Java SE 27 の 6 項目"
+    ]
+  ]
+}
