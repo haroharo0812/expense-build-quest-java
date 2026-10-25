@@ -1,0 +1,4 @@
+2026-10-25 撮影
+1) 全画面 (00_*, 01_*, s*_*, 9x_*, 99_*): java -Dfile.encoding=UTF-8 -Dsun.java2d.uiScale=1 -cp target\classes buildquest.Main --shots docs\_docsrc\img --realbuild   (79 枚)
+2) 実際の窓 (w_*): keyshot.ps1 で %LOCALAPPDATA%\Programs\BuildQuestJava\BuildQuestJava.exe を起動し PrintWindow
+   -TitleLike "*Java版*" -Steps "wait:3000;shot:w_title;key:112;wait:700;shot:w_help"

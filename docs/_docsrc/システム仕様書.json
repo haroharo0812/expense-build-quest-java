@@ -1,0 +1,3399 @@
+{
+ "system": "ビルドクエスト ～ソースコードが動くまで～ (Java 版)",
+ "doc": "システム仕様書",
+ "subtitle": "基幹システム (Java 版 expense-accounting-java) を題材に、ソース生成 → Maven / javac のビルド → JVM での動作を 384×216 のドット絵アニメーションとクイズで解説し、公式仕様を取り込む Swing ゲーム",
+ "out": "../システム仕様書.pdf",
+ "cover": [
+  [
+   "版数",
+   "第 1.0 版"
+  ],
+  [
+   "発行日",
+   "2026-10-25"
+  ],
+  [
+   "対象",
+   "ビルドクエスト (Java 版) BuildQuestJava 1.0.0 (pom.xml build-quest-java 1.0.0)"
+  ],
+  [
+   "動作環境",
+   "Windows 10 / 11 (x64)。配布物は Java 実行環境を同梱 (jpackage app-image)。本物のビルドは JDK 25 と Maven"
+  ],
+  [
+   "題材",
+   "ワークフロー型基幹システム (Java 版) expense-accounting-java (読むだけ)"
+  ]
+ ],
+ "chapters": [
+  {
+   "title": "システム概要",
+   "sections": [
+    {
+     "title": "目的",
+     "blocks": [
+      {
+       "p": "Java で書かれた基幹システム (expense-accounting-java) の実物の値 (パッケージ・ファイル数・依存 JAR・class ファイルのバイトコード・JAR の MANIFEST・PBKDF2 の実測時間・JVM の値など) と、公式サイトから取得した最新の仕様を使い、ソースコードが Maven・javac・JVM を通って動くまでをドット絵のアニメーションとクイズで学べるようにする。C# 版ビルドクエストの Java 版である。"
+      }
+     ]
+    },
+    {
+     "title": "対象業務・利用者",
+     "blocks": [
+      {
+       "items": [
+        [
+         "対象業務",
+         "Java のビルドと実行の仕組みの学習 (ソース生成 → Maven / Maven Central → javac / バイトコード → JAR / jpackage → JVM / クラスローダー / JIT → 認証 → ワークフロー → 会計・振込)"
+        ],
+        [
+         "利用者",
+         "題材の基幹システムに関わる開発者・運用者・学習者。1 台の PC で 1 人が使う"
+        ],
+        [
+         "権限",
+         "利用者の区別・ログインは無い"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    },
+    {
+     "title": "範囲",
+     "blocks": [
+      {
+       "items": [
+        [
+         "範囲内",
+         "8 ステージ 61 コマの解説、クイズ 24 問、用語 46 語、本物のビルド (mvn compile)、公式資料室 (公式ページの取得・差分)、題材の読み取り、進み具合の保存、自動撮影、控えの作り直し"
+        ],
+        [
+         "範囲外",
+         "題材のデータベース (SQL Server) への接続、題材のフォルダーへの書き込み、mvn package / jpackage の実行 (本物のビルドは compile まで)、利用者管理"
+        ],
+        [
+         "前提",
+         "題材は Desktop\\Calude\\expense-accounting-java にある (無ければ同梱の控え)。本物のビルドには JDK 25 と Maven、公式資料の取得にはインターネット接続が要る"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "システム構成",
+   "sections": [
+    {
+     "title": "構成図",
+     "blocks": [
+      {
+       "diagram": "<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 730 360\" width=\"680\" font-family=\"Yu Gothic UI, Meiryo\" font-size=\"12\">\n<defs><marker id=\"b\" markerWidth=\"8\" markerHeight=\"8\" refX=\"7\" refY=\"4\" orient=\"auto\"><path d=\"M0,0 L8,4 L0,8 z\" fill=\"#52606d\"/></marker></defs>\n<rect x=\"10\" y=\"10\" width=\"440\" height=\"335\" rx=\"8\" fill=\"#f4f7fb\" stroke=\"#8aa0b6\"/><text x=\"22\" y=\"30\" font-weight=\"bold\" fill=\"#2f4f9a\">BuildQuestJava (Java 25 / Swing、jpackage app-image)</text>\n<rect x=\"25\" y=\"45\" width=\"200\" height=\"150\" rx=\"6\" fill=\"#e6edf7\" stroke=\"#5b7083\"/><text x=\"35\" y=\"64\" font-weight=\"bold\">buildquest.app</text>\n<text x=\"35\" y=\"84\">GameFrame (窓・60fps・キー)</text><text x=\"35\" y=\"102\">engine (キャンバス・会話窓・効果音)</text><text x=\"35\" y=\"120\">scenes (8 画面)</text><text x=\"35\" y=\"138\">art (57 場面のアニメーション)</text><text x=\"35\" y=\"156\">Shots (--shots 自動撮影)</text><text x=\"35\" y=\"174\">Main / IconMaker (入口)</text>\n<rect x=\"240\" y=\"45\" width=\"200\" height=\"285\" rx=\"6\" fill=\"#e3f1ea\" stroke=\"#3f7d5c\"/><text x=\"250\" y=\"64\" font-weight=\"bold\">buildquest.core</text>\n<text x=\"250\" y=\"84\">content (台本: 8 ステージ)</text><text x=\"250\" y=\"104\">facts (題材の読み取り・控え・</text><text x=\"262\" y=\"120\">本物のビルド RealBuild)</text><text x=\"250\" y=\"140\">classfile (class 読み取り器・</text><text x=\"262\" y=\"156\">逆アセンブラ・命令表 202)</text>\n<text x=\"250\" y=\"176\">lang (レキサー・書き方の数・javac)</text><text x=\"250\" y=\"196\">official (公式ページの取得・解析)</text><text x=\"250\" y=\"216\">sim (承認・税・仕訳・全銀ほか)</text><text x=\"250\" y=\"236\">game / json (進み具合・JSON)</text><text x=\"250\" y=\"256\">pixel (16 色パレット・ドット絵)</text>\n<rect x=\"25\" y=\"210\" width=\"200\" height=\"120\" rx=\"6\" fill=\"#fff8e1\" stroke=\"#b8860b\"/><text x=\"35\" y=\"228\" font-weight=\"bold\">src/test (JUnit 5)</text><text x=\"35\" y=\"248\">11 クラス + 補助 1</text><text x=\"35\" y=\"266\">実行数 158 件</text>\n<rect x=\"490\" y=\"15\" width=\"230\" height=\"110\" rx=\"6\" fill=\"#eef2f7\" stroke=\"#5b7083\"/><text x=\"500\" y=\"35\" font-weight=\"bold\">題材 expense-accounting-java</text><text x=\"500\" y=\"55\">pom.xml / src/main/java / db\\*.sql</text><text x=\"500\" y=\"73\">target\\classes (.class を解析)</text><text x=\"500\" y=\"91\">target\\lib / workflow-kikan.jar</text><text x=\"500\" y=\"109\">.m2 の pom / 配置済み app-image</text>\n<rect x=\"490\" y=\"135\" width=\"230\" height=\"58\" rx=\"6\" fill=\"#eef2f7\" stroke=\"#5b7083\"/><text x=\"500\" y=\"155\" font-weight=\"bold\">Maven / JDK (javac)</text><text x=\"500\" y=\"173\">mvn -o -B compile (%TEMP% の写し)</text><text x=\"500\" y=\"189\">javax.tools (型エラーの採取)</text>\n<rect x=\"490\" y=\"203\" width=\"230\" height=\"58\" rx=\"6\" fill=\"#eef2f7\" stroke=\"#5b7083\"/><text x=\"500\" y=\"223\" font-weight=\"bold\">公式サイト (HTTPS)</text><text x=\"500\" y=\"241\">docs.oracle.com / openjdk.org</text><text x=\"500\" y=\"257\">repo.maven.apache.org</text>\n<rect x=\"490\" y=\"271\" width=\"230\" height=\"74\" rx=\"6\" fill=\"#eef2f7\" stroke=\"#5b7083\"/><text x=\"500\" y=\"289\" font-weight=\"bold\">保存先</text><text x=\"500\" y=\"306\">%APPDATA%\\BuildQuestJava</text><text x=\"500\" y=\"322\">%TEMP%\\BuildQuestJava\\work</text><text x=\"500\" y=\"338\">ピクチャ\\BuildQuestJava (F12)</text>\n<g stroke=\"#52606d\" fill=\"none\" marker-end=\"url(#b)\"><path d=\"M225,110 L240,110\"/><path d=\"M440,90 L490,70\" stroke-dasharray=\"4 3\"/><path d=\"M440,160 L490,162\"/><path d=\"M440,200 L490,230\"/><path d=\"M440,300 L490,305\"/></g>\n<g fill=\"#52606d\" font-size=\"10\"><text x=\"446\" y=\"72\">読むだけ</text><text x=\"448\" y=\"153\">起動</text><text x=\"448\" y=\"208\">GET</text></g></svg>",
+       "cap": "システム構成",
+       "desc": "画面側 (buildquest.app) と画面に依存しない部分 (buildquest.core) からなる。題材フォルダーは読むだけで、本物のビルドは題材の写しで Maven を起動し、公式資料室は HTTPS で公式サイトから取得して %APPDATA% に保存する。"
+      }
+     ]
+    },
+    {
+     "title": "技術スタック",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "区分",
+         "内容",
+         "版"
+        ],
+        "rows": [
+         [
+          "言語",
+          "Java (maven.compiler.release 25)",
+          "JDK 25 (この PC: Microsoft OpenJDK 25.0.4.1)"
+         ],
+         [
+          "画面",
+          "Swing (JFrame / JPanel) と BufferedImage のキャンバス",
+          "JDK 標準"
+         ],
+         [
+          "ビルド",
+          "Maven (maven-compiler-plugin 3.14.0・surefire 3.5.3・jar 3.4.2)",
+          "この PC: 3.9.16"
+         ],
+         [
+          "配布",
+          "jpackage --type app-image (--add-modules を明示)",
+          "JDK 25 付属"
+         ],
+         [
+          "通信",
+          "java.net.http.HttpClient (タイムアウト 30 秒)",
+          "JDK 標準"
+         ],
+         [
+          "XML",
+          "javax.xml (DOM) で pom.xml を読む",
+          "JDK 標準"
+         ],
+         [
+          "コンパイラ API",
+          "javax.tools.ToolProvider (型エラーの採取)",
+          "JDK 標準 (jdk.compiler)"
+         ],
+         [
+          "JVM の値",
+          "java.lang.management.ManagementFactory",
+          "JDK 標準"
+         ],
+         [
+          "効果音",
+          "javax.sound.sampled (Clip)",
+          "JDK 標準"
+         ],
+         [
+          "JSON",
+          "自前の Json クラス",
+          "-"
+         ],
+         [
+          "テスト",
+          "JUnit Jupiter (junit-jupiter)",
+          "5.13.4"
+         ],
+         [
+          "アプリの版",
+          "pom.xml version / jpackage --app-version",
+          "1.0.0"
+         ]
+        ],
+        "widths": [
+         "26mm",
+         "96mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "実行環境に入れるモジュール",
+     "blocks": [
+      {
+       "p": "build.ps1 の jpackage --add-modules: java.base, java.desktop (Swing・効果音), java.xml, java.net.http (公式資料室), java.management (ステージ 5 の JVM の値), java.compiler, jdk.compiler (ステージ 3 の javac), java.sql (ステージ 5 のクラスローダーの例), jdk.localedata (日本語の書式), jdk.charsets。Java オプションは -Dfile.encoding=UTF-8 と -Dsun.java2d.uiScale=1。"
+      }
+     ]
+    },
+    {
+     "title": "フォルダー構成",
+     "blocks": [
+      {
+       "code": "expense-build-quest-java\n├ pom.xml / build.ps1\n├ src/main/java/buildquest\n│ ├ Main.java / IconMaker.java\n│ ├ core   content / facts / classfile / lang / official / sim / game / json / pixel\n│ └ app    engine / art / scenes / GameFrame / Shots\n├ src/main/resources/buildquest   snapshot.json / official.json / app.ico\n├ src/test/java                   JUnit 5 (12 ファイル)\n├ src/test/resources/official     公式ページ 21 ファイル\n├ docs/screenshots                README 用の画面 79 枚\n└ target                          classes / build-quest-java.jar / jpackage-input / dist (生成物)"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "機能仕様",
+   "sections": [
+    {
+     "title": "機能一覧",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "機能 ID",
+         "機能名",
+         "実装",
+         "概要"
+        ],
+        "rows": [
+         [
+          "F-01",
+          "題材の読み取り",
+          "ProjectScanner.locate / scan",
+          "題材フォルダーを探して読み、ProjectFacts を作る。失敗時は同梱の控え (snapshot.json)"
+         ],
+         [
+          "F-02",
+          "実測値の採取",
+          "Game (BusinessSim.measurePbkdf2・ManagementFactory・JavacProbe)",
+          "PBKDF2 10 万回の時間、JVM のクラス数・JIT 時間、javac の本物の型エラー"
+         ],
+         [
+          "F-03",
+          "タイトル",
+          "TitleScene",
+          "メニュー 5 項目と題材・総得点の表示"
+         ],
+         [
+          "F-04",
+          "ワールドマップ",
+          "MapScene",
+          "ステージの選択と解放状態・★の表示"
+         ],
+         [
+          "F-05",
+          "ステージ再生",
+          "StageScene / StageArt・Art1〜8",
+          "コマの台詞送り・戻り・自動再生と場面アニメーション"
+         ],
+         [
+          "F-06",
+          "台詞の差し込み",
+          "ProjectFacts.fill",
+          "台詞の {key} を題材の実値・実測値に置換する"
+         ],
+         [
+          "F-07",
+          "クイズ",
+          "QuizScene",
+          "3 問の 3 択。並べ替え・選び直し・回数の記録"
+         ],
+         [
+          "F-08",
+          "採点と記録",
+          "ResultScene / GameProgress",
+          "得点・★・最高点の記録と保存"
+         ],
+         [
+          "F-09",
+          "用語ずかん",
+          "GlossaryScene",
+          "クリア済みステージの用語の閲覧"
+         ],
+         [
+          "F-10",
+          "本物のビルド",
+          "RealBuildScene / RealBuild",
+          "題材を一時フォルダーへ写して mvn compile、出力とバイトコード・JVMS の説明の表示"
+         ],
+         [
+          "F-11",
+          "class ファイルの解析",
+          "ClassFile / Disassembler / Opcodes / OpcodeNotes",
+          "自作の読み取り器で定数プール・メソッド・BootstrapMethods を読み、javap -c 風に逆アセンブル"
+         ],
+         [
+          "F-12",
+          "公式資料室",
+          "LibraryScene / OfficialFetcher / OfficialParsers / OfficialStore",
+          "公式ページの取得・解析・保存・差分と 7 ページの表示"
+         ],
+         [
+          "F-13",
+          "字句解析・書き方の数",
+          "MiniLexer / JavaSourceStats",
+          "Java の 1 行のトークン分割、新しめの書き方 7 種の数え上げ"
+         ],
+         [
+          "F-14",
+          "業務の再現",
+          "BusinessSim",
+          "承認ルート・消費税・仕訳・BigDecimal・インボイス番号・ロック・全銀・PBKDF2"
+         ],
+         [
+          "F-15",
+          "操作説明・全画面・画面保存",
+          "GameFrame / Ui.help",
+          "F1 / F11 / F12、音 ON/OFF、文字の速さ"
+         ],
+         [
+          "F-16",
+          "効果音",
+          "Sfx",
+          "矩形波を javax.sound の Clip で鳴らす"
+         ],
+         [
+          "F-17",
+          "自動撮影",
+          "Shots.run (--shots [--realbuild])",
+          "全画面を PNG に書き出す"
+         ],
+         [
+          "F-18",
+          "控えの作り直し",
+          "Main (--dump-snapshot / --fetch-official)",
+          "題材の控え・公式資料の控えを JSON で書き出す"
+         ]
+        ],
+        "widths": [
+         "14mm",
+         "30mm",
+         "52mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "題材の読み取り (F-01)",
+     "blocks": [
+      {
+       "items": [
+        [
+         "入力",
+         "--source、環境変数 BUILDQUEST_JAVA_SOURCE、実行ファイルの場所、ホームの Desktop / OneDrive\\Desktop / OneDrive\\デスクトップ の Calude"
+        ],
+        [
+         "判定",
+         "pom.xml があり、src\\main\\java\\kikan があるフォルダーを題材とみなす"
+        ],
+        [
+         "処理",
+         "readSources (パッケージごとの .java の数と行数・書き方 7 種の数・テストの数) → readPom (版・依存・プラグイン、${…} のプロパティを解決) → readSample (PasswordHasher.java / AuthService.java の該当部分) → readLib (target\\lib の JAR・.m2 の pom から依存の木と mssql-jdbc の optional の数) → readClasses (target\\classes の全 .class を解析: 数・$ 付き・テスト用・javac が補ったもの、PasswordHasher / AuthService / Program のバイトコード) → readJar (workflow-kikan.jar の件数・Main-Class・Class-Path) → readDb (db\\*.sql の CREATE TABLE / VIEW) → readImage (%LOCALAPPDATA%\\Programs\\WorkflowKikanJava の runtime\\release のモジュールと .cfg)"
+        ],
+        [
+         "出力",
+         "ProjectFacts (live = true、scannedAt = 今日)"
+        ],
+        [
+         "例外",
+         "題材が無い・例外 → snapshot.json の控え (live = false)"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    },
+    {
+     "title": "実測値の採取 (F-02)",
+     "blocks": [
+      {
+       "items": [
+        [
+         "PBKDF2",
+         "起動時にデモの値で PBKDF2-HMAC-SHA256 10 万回を計算し、ミリ秒を {pbkdf2ms} に入れる"
+        ],
+        [
+         "JVM の値",
+         "読み込み済みクラス数 ({loaded})、JIT の合計翻訳時間 ({jitms})、JIT の名前。ステージ 5 で値を取り直す"
+        ],
+        [
+         "javac",
+         "わざと間違えたソース (class Example { void m() { String s = 1; } }) を javax.tools でメモリ上で翻訳させ、メッセージ・コード (compiler.err.…)・行・列を得る。通常起動では裏のスレッドで行う。javac が無い実行環境では null"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    },
+    {
+     "title": "本物のビルド (F-10)",
+     "blocks": [
+      {
+       "items": [
+        [
+         "入力",
+         "題材の pom.xml と src\\main"
+        ],
+        [
+         "処理",
+         "%TEMP%\\BuildQuestJava\\work に写す (大きさと更新日時が同じファイルは写さない、題材から消えたファイルは work からも消す) → cmd.exe /c mvn.cmd -o -B compile -f work\\pom.xml (MAVEN_OPTS に -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8、JAVA_HOME が無ければ実行中の JVM の java.home) → 失敗したらオンラインで mvn -B compile → 成功したら work\\target\\classes の PasswordHasher.class を読み、verify / derive / create を逆アセンブル"
+        ],
+        [
+         "出力",
+         "ターミナル表示、成功時はバイトコード (Tab) と JVMS の説明"
+        ],
+        [
+         "例外",
+         "mvn.cmd が見つからない (MAVEN_HOME → M2_HOME → PATH)・起動できない・写せない → メッセージを表示して失敗。画面を離れるときは子孫プロセスを含めて止める"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    },
+    {
+     "title": "公式資料室 (F-12)",
+     "blocks": [
+      {
+       "items": [
+        [
+         "入力",
+         "Enter / F5"
+        ],
+        [
+         "処理",
+         "裏のスレッドで取得元 9 件を順に取得・解析し、進み具合を画面の下の行に出す。どれか 1 件でも成功したら %APPDATA%\\BuildQuestJava\\official に保存 (今までのものは official.prev.json へ) し、取得前の資料と比べて差分を作る"
+        ],
+        [
+         "出力",
+         "OfficialData (origin = live)、差分の一覧、差分ページへ移動"
+        ],
+        [
+         "例外",
+         "全件失敗 → 「どこからも取得できませんでした」。1 件の失敗はその取得元だけ「取得できませんでした」"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    },
+    {
+     "title": "クイズと採点 (F-07・F-08)",
+     "blocks": [
+      {
+       "items": [
+        [
+         "処理",
+         "C# 版と同じ。選択肢の並べ替え、不正解の再選択不可、正解までの回数の記録"
+        ],
+        [
+         "出力",
+         "得点 = Σ (1 回目 150 / 2 回目 50 / 3 回目 0)、★ = 一発正解数 × 3 ÷ 問題数。StageRecord に記録して progress.json に保存"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "画面仕様",
+   "sections": [
+    {
+     "title": "画面一覧",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "画面 ID",
+         "画面名",
+         "クラス / ファイル",
+         "役割"
+        ],
+        "rows": [
+         [
+          "G01",
+          "タイトル画面",
+          "TitleScene (app/scenes/TitleScene.java)",
+          "起動直後の画面。メニュー 5 項目 (ぼうけんを はじめる / 用語ずかん / 本物のビルドを見る / 公式資料室 / おわる)"
+         ],
+         [
+          "G02",
+          "ワールドマップ",
+          "MapScene (app/scenes/MapScene.java)",
+          "8 ステージを道でつないだ地図"
+         ],
+         [
+          "G03",
+          "ステージ画面",
+          "StageScene (app/scenes/StageScene.java)",
+          "上でアニメーション、下の会話窓で台詞。1 ステージ 5〜11 コマ"
+         ],
+         [
+          "G04",
+          "クイズ画面",
+          "QuizScene (app/scenes/QuizScene.java)",
+          "ステージ終わりの 3 問 (3 択)"
+         ],
+         [
+          "G05",
+          "結果画面",
+          "ResultScene (app/scenes/ResultScene.java)",
+          "得点・一発正解の数・★・図鑑に追加された用語"
+         ],
+         [
+          "G06",
+          "用語ずかん",
+          "GlossaryScene (app/scenes/GlossaryScene.java)",
+          "全 46 語。クリアしたステージの用語だけ読める"
+         ],
+         [
+          "G07",
+          "本物のビルドを見る",
+          "RealBuildScene (app/scenes/RealBuildScene.java)",
+          "この PC の Maven で題材を一時フォルダーで実際にコンパイルし、出力とバイトコード・JVMS の説明を見せる"
+         ],
+         [
+          "G08",
+          "公式資料室",
+          "LibraryScene (app/scenes/LibraryScene.java)",
+          "公式サイトから最新の仕様を取得し、7 ページ (取得元・差分・命令・版数表・JEP・依存・java) で見せる"
+         ],
+         [
+          "G09",
+          "操作説明 (F1)",
+          "Ui.help (重ね表示)",
+          "どの画面でも F1 で重ねて出す操作キーの一覧"
+         ]
+        ],
+        "widths": [
+         "14mm",
+         "30mm",
+         "54mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "画面遷移",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "遷移元",
+         "操作",
+         "遷移先"
+        ],
+        "rows": [
+         [
+          "タイトル",
+          "ぼうけんを はじめる / 用語ずかん / 本物のビルドを見る / 公式資料室 (O)",
+          "マップ / 用語ずかん / 本物のビルド / 公式資料室 (戻り先 = タイトル)"
+         ],
+         [
+          "タイトル",
+          "おわる / Esc",
+          "終了"
+         ],
+         [
+          "ワールドマップ",
+          "Enter (解放済み) / G / O / Esc",
+          "ステージ / 用語ずかん / 公式資料室 (戻り先 = マップ) / タイトル"
+         ],
+         [
+          "ステージ",
+          "最後のコマで Next / Esc",
+          "クイズ / マップ"
+         ],
+         [
+          "クイズ",
+          "3 問目の正解後に Next / Esc",
+          "結果 / マップ"
+         ],
+         [
+          "結果",
+          "Enter / Esc / クリック (0.5 秒後)",
+          "ワールドマップ (次のステージを選択)"
+         ],
+         [
+          "用語ずかん・公式資料室",
+          "Esc / Backspace / 右クリック (ずかんは G も)",
+          "戻り先"
+         ],
+         [
+          "本物のビルド",
+          "Esc (バイトコード表示中はターミナルへ)",
+          "タイトル"
+         ]
+        ],
+        "widths": [
+         "34mm",
+         "62mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "キャンバスと入力の規則",
+     "blocks": [
+      {
+       "items": [
+        [
+         "キャンバス",
+         "384×216 ドット・16 色 (TYPE_INT_RGB)。窓には整数倍で中央に描く"
+        ],
+        [
+         "領域",
+         "見出し帯 y = 0〜13、アニメーション y = 14〜146、会話窓 y = 150〜214"
+        ],
+        [
+         "会話窓",
+         "全台詞が 3 行に収まること (題材の実物と控えの 2 通りでテストする)"
+        ],
+        [
+         "Tab",
+         "フォーカス移動に使わずゲームに渡す (setFocusTraversalKeysEnabled(false))"
+        ],
+        [
+         "入力の受け付け",
+         "Ctrl / Alt 付きは無視。フェード中・操作説明の表示中はほかの入力を受け付けない"
+        ],
+        [
+         "全画面",
+         "窓を dispose して装飾なし・最大化で作り直す (その時の閉じる通知は無視)"
+        ]
+       ],
+       "head": "規則"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "データ仕様",
+   "sections": [
+    {
+     "title": "データの置き場所",
+     "blocks": [
+      {
+       "note": "本アプリはデータベースを持たない (題材の SQL Server にも接続しない)。台本はソースコードに、題材の控えと公式資料は JSON に、進み具合は JSON ファイルに持つ。"
+      },
+      {
+       "table": {
+        "head": [
+         "データ",
+         "形式",
+         "場所"
+        ],
+        "rows": [
+         [
+          "台本",
+          "Java のコード",
+          "core/content/StageCatalog.java"
+         ],
+         [
+          "題材の控え",
+          "JSON",
+          "src/main/resources/buildquest/snapshot.json (2026-10-11)"
+         ],
+         [
+          "公式資料の控え",
+          "JSON",
+          "src/main/resources/buildquest/official.json (2026-10-11 19:57 取得)"
+         ],
+         [
+          "公式資料 (取得結果)",
+          "JSON・HTML・XML",
+          "%APPDATA%\\BuildQuestJava\\official\\official.json・official.prev.json・raw\\"
+         ],
+         [
+          "進み具合",
+          "JSON",
+          "%APPDATA%\\BuildQuestJava\\progress.json"
+         ],
+         [
+          "命令表・命令の一言",
+          "Java のコード",
+          "core/classfile/Opcodes.java・OpcodeNotes.java"
+         ]
+        ],
+        "widths": [
+         "40mm",
+         "30mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "台本のデータ構造",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "型",
+         "項目",
+         "説明"
+        ],
+        "rows": [
+         [
+          "Stage (record)",
+          "no, title, mapName, phase, goal, beats, quiz, terms",
+          "ステージ。phase は SOURCE / BUILD / RUN"
+         ],
+         [
+          "Beat (record)",
+          "scene, speaker, text",
+          "コマ。text の {key} は差し込み"
+         ],
+         [
+          "QuizQuestion (record)",
+          "question, choices (3), answer, explanation",
+          "クイズ。台本の answer はすべて 0 (表示時に並べ替える)"
+         ],
+         [
+          "Term (record)",
+          "word, description, stage",
+          "用語"
+         ]
+        ],
+        "widths": [
+         "34mm",
+         "70mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "ステージ一覧",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "ステージ",
+         "マップ",
+         "区分",
+         "コマ",
+         "問",
+         "用語",
+         "ゴール"
+        ],
+        "rows": [
+         [
+          "1",
+          "ソースコードの誕生",
+          "ソースの森",
+          "ソース生成",
+          "9",
+          "3",
+          "5",
+          "プログラムの元になるソースコードと、その置き場所を知る"
+         ],
+         [
+          "2",
+          "材料あつめ",
+          "部品の港",
+          "ビルド",
+          "5",
+          "3",
+          "6",
+          "ビルドの段取りと、外部の部品の取り寄せを知る"
+         ],
+         [
+          "3",
+          "翻訳工場",
+          "コンパイル工場",
+          "ビルド",
+          "11",
+          "3",
+          "8",
+          "javac がソースをバイトコード (.class) に変える流れを知る"
+         ],
+         [
+          "4",
+          "出荷とインストール",
+          "出荷の倉庫",
+          "ビルド",
+          "6",
+          "3",
+          "5",
+          "ビルドしたプログラムを配り、使える状態にする手順を知る"
+         ],
+         [
+          "5",
+          "プログラムの目覚め",
+          "起動の塔",
+          "動作",
+          "10",
+          "3",
+          "7",
+          "ダブルクリックから画面が出るまでの JVM の動きを知る"
+         ],
+         [
+          "6",
+          "門番の試練",
+          "ログインの門",
+          "動作",
+          "6",
+          "3",
+          "5",
+          "パスワードを安全に確かめる仕組みを知る"
+         ],
+         [
+          "7",
+          "申請の旅",
+          "承認の街道",
+          "動作",
+          "7",
+          "3",
+          "5",
+          "申請がルールに沿って承認者を回る仕組みを知る"
+         ],
+         [
+          "8",
+          "お金になる",
+          "会計の城",
+          "動作",
+          "7",
+          "3",
+          "5",
+          "承認された申請が仕訳と振込になるまでを知る"
+         ]
+        ],
+        "widths": [
+         "8mm",
+         "28mm",
+         "22mm",
+         "16mm",
+         "9mm",
+         "8mm",
+         "9mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "コマ一覧 (全件)",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ステージ-コマ",
+         "場面 ID",
+         "話し手",
+         "台詞"
+        ],
+        "rows": [
+         [
+          "1-1",
+          "s1_town",
+          "ハカセ",
+          "ようこそ。ここは『ワークフロー型基幹システム (Java版)』の中の世界じゃ。C# 版と同じ仕事を Java 25 でこなすプログラムじゃよ。"
+         ],
+         [
+          "1-2",
+          "s1_generate",
+          "ハカセ",
+          "始まりは言葉じゃ。『C# 版と同じ画面・計算を Java で』──移植の決まり (PORTING.md) を AI に渡して、ソースを生成した。"
+         ],
+         [
+          "1-3",
+          "s1_editor",
+          "ハカセ",
+          "生まれたのは人が読めるテキスト＝ソースコード。拡張子 .java が Java のソースじゃ。映っておるのは本物の PasswordHasher.java。"
+         ],
+         [
+          "1-4",
+          "s1_editor",
+          "ハカセ",
+          "AI が生成したソースも、人が手で書いたソースも、ここから先の扱いは同じ。そしてコンピューターは、まだこれを実行できん。"
+         ],
+         [
+          "1-5",
+          "s1_tree",
+          "ハカセ",
+          "ソースは {pkgs} 個のパッケージに分かれ、合計 {files} ファイル・{lines} 行。ほかにテストが {testfiles} ファイル。({source}から数えた)"
+         ],
+         [
+          "1-6",
+          "s1_package",
+          "ハカセ",
+          "Java ではパッケージ名とフォルダが対応する。package kikan.core.services; のファイルは kikan\\core\\services に置く決まりじゃ。"
+         ],
+         [
+          "1-7",
+          "s1_layers",
+          "ハカセ",
+          "app は画面 (Swing)、core は業務ロジック、その奥に SQL Server。画面は core を呼び、core が JDBC でデータベースと話す。"
+         ],
+         [
+          "1-8",
+          "s1_pom",
+          "ハカセ",
+          "設計図は pom.xml。何を作るか (jar)、どの版の Java 向けに翻訳するか (release {release})、何に頼るか (依存) が書いてある。"
+         ],
+         [
+          "1-9",
+          "s1_features",
+          "ハカセ",
+          "新しめの書き方も多い。record が {records} 個、テキストブロックが {textblocks} 個。どれも JEP という提案を経て Java に入った。"
+         ],
+         [
+          "2-1",
+          "s2_terminal",
+          "ハカセ",
+          "組み立ての号令はコマンド1つ、mvn package。IDE のビルドボタンも、裏では同じように javac や Maven を動かしておる。"
+         ],
+         [
+          "2-2",
+          "s2_lifecycle",
+          "Maven",
+          "わたしは Maven。決まった順番＝ライフサイクルで進める。package を頼まれても、validate → compile → test を必ず先に通る。"
+         ],
+         [
+          "2-3",
+          "s2_central",
+          "ハカセ",
+          "core は外の部品も使う。mssql-jdbc・HikariCP・jackson-databind…。Maven Central から取り寄せ、PC の倉庫 .m2 に置く。"
+         ],
+         [
+          "2-4",
+          "s2_transitive",
+          "ハカセ",
+          "直接頼んだのは {direct} 個でも、その部品が頼る部品も芋づる式にそろえる。target\\lib に並んだ JAR は {jars} 個じゃ。"
+         ],
+         [
+          "2-5",
+          "s2_incremental",
+          "Maven",
+          "何も変わっていなければ『Nothing to compile』で翻訳を飛ばす。1 つでも変われば、この版のプラグインはまとめて翻訳し直す。"
+         ],
+         [
+          "3-1",
+          "s3_lexer",
+          "javac",
+          "わたしは Java コンパイラ javac。まず文字の並びを、意味のある最小単位＝トークンに切り分ける。これが字句解析だ。"
+         ],
+         [
+          "3-2",
+          "s3_lexer",
+          "javac",
+          "public・static・final・int はキーワード、Iterations は識別子、100_000 は数値、= と ; は記号。空白は区切りにすぎない。"
+         ],
+         [
+          "3-3",
+          "s3_tree",
+          "javac",
+          "トークンを文法に当てはめると構文木になる。『int 型の定数 Iterations を 100000 で初期化』という形が見えてきた。"
+         ],
+         [
+          "3-4",
+          "s3_semantic",
+          "javac",
+          "次は意味解析。名前が何を指すか、型が合っているかを確かめる。PasswordHasher.verify は合格だ。"
+         ],
+         [
+          "3-5",
+          "s3_error",
+          "javac",
+          "もし String s = 1; と書けば『不適合な型: intをStringに変換できません』。エラーが1つでもあれば .class は作られない。"
+         ],
+         [
+          "3-6",
+          "s3_bytecode",
+          "javac",
+          "合格したら .class ファイルに書き出す。先頭には CAFEBABE の印と、版 {major}.0 (Java {release} 向け) が刻まれる。"
+         ],
+         [
+          "3-7",
+          "s3_bytecode",
+          "javac",
+          "中身は JVM 用の命令＝バイトコード。これは verify のバイトコード ({bc})。CPU の種類に依存しない命令の列だ。"
+         ],
+         [
+          "3-8",
+          "s3_inline",
+          "javac",
+          "derive には Iterations の名前が無く、ldc 100000 と数そのものが入る。static final の定数は、わたしが値を直接埋め込むのだ。"
+         ],
+         [
+          "3-9",
+          "s3_indy",
+          "javac",
+          "AuthService.login の文字列の + は invokedynamic に化ける。定数の 5 はレシピに焼き込み、◆の所だけ実行時に差し込む。"
+         ],
+         [
+          "3-10",
+          "s3_lambda",
+          "javac",
+          "ラムダ式 r -> {…} は lambda$login$0 という隠しメソッドになる。invokedynamic と LambdaMetafactory が実行時に結び付ける。"
+         ],
+         [
+          "3-11",
+          "s3_output",
+          "ハカセ",
+          "target\\classes の .class は {classes} 個。.java より多いのは、入れ子のクラスや record が別ファイルになるから ($ 付き {inner} 個)。"
+         ],
+         [
+          "4-1",
+          "s4_jar",
+          "ハカセ",
+          "mvn package の最後に、.class とアイコンを 1 つの ZIP＝JAR にまとめる。入口 {mainclass} は MANIFEST.MF に書かれる。"
+         ],
+         [
+          "4-2",
+          "s4_jpackage",
+          "ハカセ",
+          "次に build.ps1 が jpackage を呼ぶ。Java の実行環境ごと同梱した EXE (app-image) を作るので、Java の無い PC でも動く。"
+         ],
+         [
+          "4-3",
+          "s4_modules",
+          "ハカセ",
+          "--add-modules を書かないと、このPCの jpackage は既定の {defmods} 部品で作り、jdk.localedata が抜けて曜日が英語になる。"
+         ],
+         [
+          "4-4",
+          "s4_dist",
+          "ハカセ",
+          "できたフォルダは EXE・app (JAR と lib)・runtime (Java 本体) の 3 つ。build.ps1 が利用者フォルダの Programs へ配る。"
+         ],
+         [
+          "4-5",
+          "s4_db",
+          "ハカセ",
+          "データベースは C# 版と共有じゃ。db フォルダの SQL {sqlfiles} 本から作り、数えるとテーブル {tables} 個・ビュー {views} 個が並ぶ。"
+         ],
+         [
+          "4-6",
+          "s4_shortcut",
+          "ハカセ",
+          "最後にデスクトップとスタートメニューへショートカット。これで『ビルド』の旅は完了。いよいよ動かすぞ。"
+         ],
+         [
+          "5-1",
+          "s5_launcher",
+          "ハカセ",
+          "アイコンをダブルクリック。WorkflowKikanJava.exe は小さな起動係で、.cfg を読み、runtime の jli.dll → jvm.dll を呼び起こす。"
+         ],
+         [
+          "5-2",
+          "s5_classload",
+          "JVM",
+          "わたしは JVM。クラスローダーが .class を読む。String は起動用、java.sql はプラットフォーム用、自作クラスはアプリ用のローダーが担当だ。"
+         ],
+         [
+          "5-3",
+          "s5_link",
+          "JVM",
+          "読んだら『リンク』。検証で命令の並びが安全かを確かめ、準備で static 変数の場所を用意し、解決で名前を実物に結ぶ。"
+         ],
+         [
+          "5-4",
+          "s5_clinit",
+          "JVM",
+          "クラスを初めて使う時に <clinit> が 1 度だけ走る。AuthService なら LockDuration = 15 分 がこの時に作られる。"
+         ],
+         [
+          "5-5",
+          "s5_jit",
+          "JIT",
+          "最初はインタプリターが 1 命令ずつ実行。よく呼ばれるメソッドは C1 が手早く、さらに熱いものは C2 がじっくり機械語にする。"
+         ],
+         [
+          "5-6",
+          "s5_live",
+          "ハカセ",
+          "このゲーム自身も JVM で動いておる。いま読み込み済みのクラスは {loaded} 個、JIT が翻訳に使った時間は合計 {jitms} ミリ秒じゃ。"
+         ],
+         [
+          "5-7",
+          "s5_main",
+          "ハカセ",
+          "Program.main を上から実行。例外の受け皿を登録し、画面の仕事を invokeLater で EDT へ渡す。そこで設定を読み、接続を確かめる。"
+         ],
+         [
+          "5-8",
+          "s5_ping",
+          "SQL Server",
+          "SELECT 1 が届いた。1 を返そう。…つながったな。失敗なら接続設定画面が出て、直すまで先へ進まない。"
+         ],
+         [
+          "5-9",
+          "s5_edt",
+          "ハカセ",
+          "Swing の画面は EDT というスレッド 1 本が受け持つ。クリックやキーはイベントとして列に並び、EDT が順に担当の処理へ配る。"
+         ],
+         [
+          "5-10",
+          "s5_shell",
+          "ハカセ",
+          "ShellContext がログイン画面とメイン画面を切り替える。どちらを閉じても終了、ログアウトだけはログイン画面へ戻る。"
+         ],
+         [
+          "6-1",
+          "s6_form",
+          "ハカセ",
+          "ログイン画面で ID とパスワードを入れて、ログインを押す。ボタンの処理から AuthService.login が呼ばれる。"
+         ],
+         [
+          "6-2",
+          "s6_fetch",
+          "ハカセ",
+          "データベースから、その利用者のソルトとハッシュを取り出す。パスワードそのものは、どこにも保存しておらん。"
+         ],
+         [
+          "6-3",
+          "s6_pbkdf2",
+          "ハカセ",
+          "入力とソルトを PBKDF2-HMAC-SHA256 に通す。それを 10 万回。このPCの Java では約 {pbkdf2ms} ミリ秒かかった。"
+         ],
+         [
+          "6-4",
+          "s6_pbkdf2",
+          "ハカセ",
+          "わざと遅くしてあるのじゃ。何億通りも試す攻撃者には重い足かせになる。ID が無い時も同じ計算をして時間をそろえる。"
+         ],
+         [
+          "6-5",
+          "s6_compare",
+          "ハカセ",
+          "できた 32 バイトを保存済みのハッシュと比べる。MessageDigest.isEqual は途中で違っても最後まで比べ、時間差でヒントを与えない。"
+         ],
+         [
+          "6-6",
+          "s6_lock",
+          "ハカセ",
+          "5 回続けて失敗すると 15 分ロック。成功すれば失敗回数は 0 に戻り、メイン画面が開く。"
+         ],
+         [
+          "7-1",
+          "s7_form",
+          "ハカセ",
+          "メイン画面で経費精算を作る。新幹線 28,600 円とホテル 12,000 円の 2 明細。合計 40,600 円を recalculate が計算する。"
+         ],
+         [
+          "7-2",
+          "s7_validate",
+          "ハカセ",
+          "提出を押すと submit。まず validate が入力を点検する。日付や金額、インボイス登録番号が T＋13 桁か、などじゃ。"
+         ],
+         [
+          "7-3",
+          "s7_route",
+          "ハカセ",
+          "次に ApprovalRouteBuilder が承認ルートマスタを金額で絞り込む。40,600 円は 5 万円未満なので、部門長 → 経理の 2 段。"
+         ],
+         [
+          "7-4",
+          "s7_slider",
+          "ハカセ",
+          "金額が変わればルートも変わる。5 万円以上で役員承認、30 万円以上では経理部長承認も加わる。プログラムはマスタを読むだけじゃ。"
+         ],
+         [
+          "7-5",
+          "s7_tx",
+          "ハカセ",
+          "承認タスク・申請の状態・履歴・監査ログを inTransaction の中で書く。途中で例外が出たら rollback で全部なかったことになる。"
+         ],
+         [
+          "7-6",
+          "s7_sql",
+          "ハカセ",
+          "SQL の値は @Amount のような名前で書き、Database が実行直前に ? へ置き換えて PreparedStatement に渡す。文字列はつながない。"
+         ],
+         [
+          "7-7",
+          "s7_approve",
+          "ハカセ",
+          "部門長が承認すると次のステップ (経理) へ。最後の承認が済むと、申請は承認済みになる。"
+         ],
+         [
+          "8-1",
+          "s8_tax",
+          "ハカセ",
+          "承認済みの申請を仕訳にする。消費税は税込額 × 10/110 を明細ごとに切捨て。28,600 円なら 2,600 円、12,000 円なら 1,090 円。"
+         ],
+         [
+          "8-2",
+          "s8_journal",
+          "ハカセ",
+          "立替精算の仕訳。借方は旅費交通費と仮払消費税等、貸方は未払金。左右の合計はどちらも 40,600 円じゃ。"
+         ],
+         [
+          "8-3",
+          "s8_bigdecimal",
+          "ハカセ",
+          "お金の計算は double でなく BigDecimal。0.1 を 3 回足しても 0.30000000000000004 にならず、比べる時は compareTo を使う。"
+         ],
+         [
+          "8-4",
+          "s8_balance",
+          "ハカセ",
+          "借方と貸方の合計が合わない仕訳は登録できん。てんびんが釣り合って、初めて記帳される。"
+         ],
+         [
+          "8-5",
+          "s8_zengin",
+          "ハカセ",
+          "支払には全銀協フォーマットの振込ファイル。1 行 120 バイト固定で、Java では windows-31j (Shift_JIS) で書く。"
+         ],
+         [
+          "8-6",
+          "s8_bank",
+          "ハカセ",
+          "そのファイルを銀行のサービスに取り込めば、立て替えた 40,600 円が社員の口座へ。申請から支払まで、プログラムが運んだ。"
+         ],
+         [
+          "8-7",
+          "s8_recap",
+          "ハカセ",
+          "ソース生成 → ビルド → 起動 → ログイン → 申請 → 仕訳 → 支払。これがソースコードが『動く』までの全行程じゃ。おつかれさま！"
+         ]
+        ],
+        "widths": [
+         "16mm",
+         "26mm",
+         "18mm",
+         null
+        ]
+       }
+      }
+     ],
+     "break": true
+    },
+    {
+     "title": "クイズ一覧 (全件)",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "問",
+         "問題",
+         "正解",
+         "誤答",
+         "解説"
+        ],
+        "rows": [
+         [
+          "1-1",
+          "Java のソースコードのファイル拡張子は？",
+          ".java",
+          ".class / .jar",
+          ".java は人が読めるテキスト。.class や .jar はビルドした結果としてできるファイルじゃ。"
+         ],
+         [
+          "1-2",
+          "package kikan.core.services; のファイルを置く場所は？",
+          "kikan\\core\\services",
+          "どこでもよい / pom.xml の中",
+          "パッケージ名の . をフォルダの区切りに読み替えた場所に置く決まりじゃ。"
+         ],
+         [
+          "1-3",
+          "pom.xml に書かれていないものは？",
+          "申請データそのもの",
+          "依存するライブラリ / 翻訳先の Java の版",
+          "申請データは動いている間に SQL Server へ入るもの。pom.xml は『作り方』だけを書く。"
+         ],
+         [
+          "2-1",
+          "mvn package を実行すると compile の段は？",
+          "package の前に必ず通る",
+          "飛ばされる / package の後で行う",
+          "ライフサイクルは順番どおり。package を頼めば validate → compile → test を先に通る。"
+         ],
+         [
+          "2-2",
+          "取り寄せた部品を Maven が置く場所は？",
+          "ユーザーフォルダの .m2",
+          "Windows のフォルダ / SQL Server の中",
+          "置き場所は .m2\\repository。2 回目からは手元の部品を使うので、取り寄せは要らん。"
+         ],
+         [
+          "2-3",
+          "直接は頼んでいない slf4j-api が target\\lib にあるのはなぜ？",
+          "HikariCP が頼っているから",
+          "Maven のおまけ / テストで使うから",
+          "芋づる式 (推移的) の依存じゃ。HikariCP の pom に slf4j-api が書いてある。"
+         ],
+         [
+          "3-1",
+          "ソースを意味のある最小単位に切り分けたものを何という？",
+          "トークン",
+          "パケット / レコード",
+          "字句解析でできるのがトークン。キーワード・識別子・数値・記号などに分かれる。"
+         ],
+         [
+          "3-2",
+          "javac が出力する命令は？",
+          "バイトコード (.class)",
+          "CPU 専用の機械語 / SQL 文",
+          "javac が出すのはバイトコード。機械語になるのは、実行中に JIT が翻訳するときじゃ。"
+         ],
+         [
+          "3-3",
+          "static final の定数 Iterations を使う所のバイトコードは？",
+          "ldc 100000 (値を直接)",
+          "getstatic Iterations / invokedynamic",
+          "コンパイル時定数は値が埋め込まれる。だから定数を変えたら、使う側も翻訳し直しが要る。"
+         ],
+         [
+          "4-1",
+          "jpackage の app-image を配る利点は？",
+          "配布先に Java が要らない",
+          "ソースが読めるようになる / DB が要らなくなる",
+          "Java の実行環境 (runtime) を一緒に配るので、配布先には何も入れなくて済む。そのぶんサイズは大きい。"
+         ],
+         [
+          "4-2",
+          "--add-modules を書かずに jpackage すると抜けたのは？",
+          "jdk.localedata",
+          "java.base / java.desktop",
+          "java.base や java.desktop は既定で入る。jdk.localedata は API を公開しないので、既定の組に入らん。"
+         ],
+         [
+          "4-3",
+          "JAR ファイルの正体は？",
+          ".class などをまとめた ZIP",
+          "Windows の実行ファイル / DB のバックアップ",
+          "拡張子を .zip にすれば中身が見られる。MANIFEST.MF に入口のクラスが書いてある。"
+         ],
+         [
+          "5-1",
+          "バイトコードが機械語に翻訳されるのはいつ？",
+          "よく呼ばれると分かった時",
+          "ソースを保存した時 / インストールした時",
+          "最初はインタプリターで実行し、何度も呼ばれるメソッドを C1・C2 が機械語にする。だから起動直後は少し遅い。"
+         ],
+         [
+          "5-2",
+          "<clinit> (クラスの初期化) が走るのは？",
+          "初めて使う時に 1 度だけ",
+          "メソッドを呼ぶたび / アプリの終了時",
+          "static 変数の初期化はクラスごとに 1 回。AuthService の LockDuration もその時に作られる。"
+         ],
+         [
+          "5-3",
+          "Swing の画面を操作してよいスレッドは？",
+          "EDT",
+          "どのスレッドでもよい / GC のスレッド",
+          "だから Program.main は SwingUtilities.invokeLater で、画面の仕事を EDT に渡しておる。"
+         ],
+         [
+          "6-1",
+          "データベースに保存しているのは？",
+          "ソルトとハッシュ",
+          "パスワードそのもの / パスワードを逆に並べたもの",
+          "ハッシュからパスワードは戻せない。入力のたびに同じ計算をして、結果が同じかで確かめる。"
+         ],
+         [
+          "6-2",
+          "PBKDF2 の反復回数は？",
+          "100,000 回",
+          "1 回 / 5 回",
+          "PasswordHasher.Iterations = 100_000。総当たりを遅くするための回数じゃ。"
+         ],
+         [
+          "6-3",
+          "何回続けて失敗するとロックされる？",
+          "5 回",
+          "3 回 / 10 回",
+          "AuthService の MaxFailedAttempts = 5、ロックは 15 分間。"
+         ],
+         [
+          "7-1",
+          "40,600 円の経費精算の承認ルートは？",
+          "部門長 → 経理",
+          "部門長 → 経理 → 役員 / 役員だけ",
+          "5 万円未満は 2 段。5 万円以上で役員、30 万円以上で経理部長も加わる。"
+         ],
+         [
+          "7-2",
+          "SQL の @Amount は実行直前にどうなる？",
+          "? に置き換わり値は別に渡す",
+          "金額の文字がそのままつながる / 消される",
+          "Database.rewrite が @名前 を ? にし、PreparedStatement に値を渡す。SQL インジェクションを防ぐ。"
+         ],
+         [
+          "7-3",
+          "トランザクションの途中で失敗したら？",
+          "すべて取り消される",
+          "書けたところまでは残る / アプリが再起動する",
+          "rollback で、途中まで書いた分も含めて元に戻る。中途半端な申請が残らない。"
+         ],
+         [
+          "8-1",
+          "税込 12,000 円 (税率 10%) の消費税は？",
+          "1,090 円",
+          "1,200 円 / 1,091 円",
+          "12,000 × 10 ÷ 110 = 1,090.9… を切捨てて 1,090 円。税込額から割り戻すので 1,200 円ではない。"
+         ],
+         [
+          "8-2",
+          "Java でお金を正確に計算する型は？",
+          "BigDecimal",
+          "double / float",
+          "double は 2 進数なので 0.1 を正確に表せない。BigDecimal は 10 進数のまま計算する。"
+         ],
+         [
+          "8-3",
+          "全銀協 総合振込ファイルの 1 レコードの長さは？",
+          "120 バイト",
+          "80 バイト / 256 バイト",
+          "ZenginWriter の RecordLength = 120。足りなければ空白で埋め、超えれば切る。"
+         ]
+        ],
+        "widths": [
+         "12mm",
+         "40mm",
+         "28mm",
+         "36mm",
+         null
+        ]
+       }
+      }
+     ],
+     "break": true
+    },
+    {
+     "title": "用語一覧 (全件)",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "ステージ",
+         "用語",
+         "説明"
+        ],
+        "rows": [
+         [
+          "1",
+          "1",
+          "ソースコード",
+          "人が読み書きできるプログラムの文章。Java なら .java ファイル。そのままでは実行できない。"
+         ],
+         [
+          "2",
+          "1",
+          "コード生成",
+          "要件を言葉で伝え、AI にソースコードを書かせること。できたソースは人が書いたものと同じ手順でビルドする。"
+         ],
+         [
+          "3",
+          "1",
+          "パッケージ",
+          "クラスを入れる名前の箱 (kikan.core.services など)。名前の . がフォルダの区切りに対応する。"
+         ],
+         [
+          "4",
+          "1",
+          "pom.xml",
+          "Maven の設計図。何を作るか・Java の版・依存ライブラリ・プラグインを XML で書く。"
+         ],
+         [
+          "5",
+          "1",
+          "JEP",
+          "JDK Enhancement Proposal。Java に新しい機能を入れるための提案書。record や var も JEP を経て入った。"
+         ],
+         [
+          "6",
+          "2",
+          "Maven",
+          "Java のビルドを取り仕切る道具。pom.xml を読み、決まった順番で翻訳・テスト・JAR 作りを進める。"
+         ],
+         [
+          "7",
+          "2",
+          "ライフサイクル",
+          "validate → compile → test → package … と決まったビルドの段の並び。後ろの段を頼むと前の段も通る。"
+         ],
+         [
+          "8",
+          "2",
+          "Maven Central",
+          "Java の部品 (ライブラリ) を配る公式の倉庫。repo.maven.apache.org から取り寄せる。"
+         ],
+         [
+          "9",
+          "2",
+          "ローカルリポジトリ",
+          "取り寄せた部品を PC に置いておく倉庫 (ユーザーフォルダの .m2\\repository)。"
+         ],
+         [
+          "10",
+          "2",
+          "推移的依存",
+          "頼んだ部品がさらに頼っている部品。Maven が芋づる式にそろえる。optional やテスト用は除く。"
+         ],
+         [
+          "11",
+          "2",
+          "増分コンパイル",
+          "変更が無ければ翻訳を飛ばして速くする仕組み。maven-compiler-plugin は変更を見つけるとまとめて翻訳し直す。"
+         ],
+         [
+          "12",
+          "3",
+          "javac",
+          "Java のコンパイラ。.java を読み、文法と型を確かめて .class (バイトコード) を書き出す。"
+         ],
+         [
+          "13",
+          "3",
+          "字句解析・トークン",
+          "文字の並びをキーワード・識別子・数値・記号などの単位に切ること。切った単位がトークン。"
+         ],
+         [
+          "14",
+          "3",
+          "構文木",
+          "トークンを文法どおりに組み立てた木構造。宣言・式・文の入れ子が表れる。"
+         ],
+         [
+          "15",
+          "3",
+          "意味解析",
+          "名前が何を指すか、型が合っているかを調べる段階。ここでコンパイルエラーが見つかる。"
+         ],
+         [
+          "16",
+          "3",
+          "バイトコード",
+          "JVM が実行する、CPU の種類に依存しない命令。1 命令の番号が 1 バイトなのでこう呼ぶ。"
+         ],
+         [
+          "17",
+          "3",
+          "class ファイル",
+          "1 つのクラスの翻訳結果。CAFEBABE の印・版・定数プール・フィールド・メソッドが詰まっている。"
+         ],
+         [
+          "18",
+          "3",
+          "定数プール",
+          "class ファイルの中の名前と値の一覧表。命令は『何番の定数』と番号で指す。"
+         ],
+         [
+          "19",
+          "3",
+          "invokedynamic",
+          "呼び先を実行時に決める命令。文字列の + やラムダ式の結び付けに使われる。"
+         ],
+         [
+          "20",
+          "4",
+          "JAR",
+          "Java Archive。.class や画像を ZIP 形式で 1 つにまとめたファイル。"
+         ],
+         [
+          "21",
+          "4",
+          "MANIFEST.MF",
+          "JAR の中の説明書き。入口のクラス (Main-Class) や、一緒に読む JAR (Class-Path) を書く。"
+         ],
+         [
+          "22",
+          "4",
+          "jpackage",
+          "JDK 付属の道具。Java の実行環境ごと同梱した EXE やインストーラーを作る。"
+         ],
+         [
+          "23",
+          "4",
+          "モジュール",
+          "Java の部品の単位 (java.base・java.desktop など)。必要なものだけ集めて実行環境を小さくできる。"
+         ],
+         [
+          "24",
+          "4",
+          "スキーマ",
+          "テーブルや列・ビューなど、データベースの形の定義。db フォルダの SQL で作る。"
+         ],
+         [
+          "25",
+          "5",
+          "JVM",
+          "Java 仮想マシン。.class を読み込み、検証し、バイトコードを実行する。メモリの片付け (GC) も受け持つ。"
+         ],
+         [
+          "26",
+          "5",
+          "クラスローダー",
+          ".class を探して JVM に読み込む係。起動用・プラットフォーム用・アプリ用の 3 段がある。"
+         ],
+         [
+          "27",
+          "5",
+          "リンク",
+          "読み込んだクラスを使える状態にする工程。検証・準備・解決の 3 つ。"
+         ],
+         [
+          "28",
+          "5",
+          "<clinit>",
+          "クラスの初期化メソッド。static 変数の初期値や static {} の中身が入り、初めて使う時に 1 度だけ動く。"
+         ],
+         [
+          "29",
+          "5",
+          "JIT コンパイル",
+          "よく使われるバイトコードを、実行中に CPU の機械語へ翻訳すること。HotSpot では C1 と C2 の 2 段。"
+         ],
+         [
+          "30",
+          "5",
+          "EDT",
+          "Event Dispatch Thread。Swing の画面とイベントを 1 本で受け持つスレッド。"
+         ],
+         [
+          "31",
+          "5",
+          "main メソッド",
+          "プログラムの入口。public static void main(String[] args) が最初に呼ばれる。"
+         ],
+         [
+          "32",
+          "6",
+          "ハッシュ",
+          "データから一方向に計算した固定長の値。元に戻せないので照合に使う。"
+         ],
+         [
+          "33",
+          "6",
+          "ソルト",
+          "利用者ごとのランダムな値。同じパスワードでもハッシュが別になり、まとめて解かれるのを防ぐ。"
+         ],
+         [
+          "34",
+          "6",
+          "PBKDF2",
+          "ハッシュ計算を何万回も繰り返して、総当たりを遅くするパスワード用の方式。"
+         ],
+         [
+          "35",
+          "6",
+          "固定時間比較",
+          "一致しない場所が見つかっても最後まで比べ、処理時間から中身を推測させない比べ方。"
+         ],
+         [
+          "36",
+          "6",
+          "アカウントロック",
+          "失敗が続いたらしばらくログインさせない仕組み。ここでは 5 回で 15 分。"
+         ],
+         [
+          "37",
+          "7",
+          "ワークフロー",
+          "申請 → 承認 → 次の処理、と決まった順に仕事が流れる仕組み。"
+         ],
+         [
+          "38",
+          "7",
+          "承認ルートマスタ",
+          "金額帯ごとの承認者の順番を定めた表 (m_approval_rule)。変えるのはデータで、プログラムは同じ。"
+         ],
+         [
+          "39",
+          "7",
+          "トランザクション",
+          "複数の更新を『全部成功 (commit)』か『全部取消 (rollback)』のどちらかにまとめる仕組み。"
+         ],
+         [
+          "40",
+          "7",
+          "PreparedStatement",
+          "JDBC で、SQL の値を ? の位置に別に渡す書き方。SQL インジェクションを防ぐ。"
+         ],
+         [
+          "41",
+          "7",
+          "監査ログ",
+          "だれが・いつ・何をしたかの記録。あとから追跡できるようにする。"
+         ],
+         [
+          "42",
+          "8",
+          "仕訳",
+          "取引を借方と貸方に分けて記録したもの。会計の最小単位。"
+         ],
+         [
+          "43",
+          "8",
+          "借方・貸方",
+          "仕訳の左側と右側。左右の合計は必ず一致する。"
+         ],
+         [
+          "44",
+          "8",
+          "BigDecimal",
+          "10 進数のまま桁を落とさず計算する Java の型。お金の計算に使う。比べる時は compareTo。"
+         ],
+         [
+          "45",
+          "8",
+          "税抜経理",
+          "消費税を費用に含めず、仮払消費税等として分けて記録する方式。"
+         ],
+         [
+          "46",
+          "8",
+          "全銀協フォーマット",
+          "銀行へ振込を依頼するファイルの標準形式。1 行 120 バイトの固定長。"
+         ]
+        ],
+        "widths": [
+         "10mm",
+         "14mm",
+         "36mm",
+         null
+        ]
+       }
+      }
+     ],
+     "break": true
+    },
+    {
+     "title": "差し込みキー",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "キー",
+         "値",
+         "撮影時の値"
+        ],
+        "rows": [
+         [
+          "{pkgs} / {files} / {lines}",
+          "パッケージ数 / .java ファイル数 / 行数",
+          "10 / 556 / 108,596"
+         ],
+         [
+          "{testfiles} / {testlines}",
+          "テストのファイル数 / 行数",
+          "87 / -"
+         ],
+         [
+          "{source}",
+          "実フォルダ / 同梱の控え",
+          "実フォルダ"
+         ],
+         [
+          "{release}",
+          "maven.compiler.release (空なら 25)",
+          "25"
+         ],
+         [
+          "{records} / {textblocks} / {lambdas}",
+          "書き方の数",
+          "190 / 735 / 2,922"
+         ],
+         [
+          "{direct} / {jars} / {optional}",
+          "実行時の直接の依存数 / target\\lib の JAR 数 / mssql-jdbc の optional 数",
+          "6 / 13 / 7"
+         ],
+         [
+          "{classes} / {inner} / {major}",
+          ".class の数 / $ 付きの数 / major 版",
+          "869 / 313 / 69"
+         ],
+         [
+          "{bc}",
+          "バイトコードの出どころの説明",
+          "ビルド済みの .class から直接読んだ本物"
+         ],
+         [
+          "{mainclass} / {defmods}",
+          "JAR の Main-Class / jpackage 既定のモジュール数 (定数 52)",
+          "kikan.app.Program / 52"
+         ],
+         [
+          "{sqlfiles} / {tables} / {views} / {imagemods}",
+          "SQL ファイル数 / テーブル数 / ビュー数 / 配置済み app-image のモジュール数",
+          "13 / 160 / 4 / -"
+         ],
+         [
+          "{pbkdf2ms} / {loaded} / {jitms}",
+          "実測: PBKDF2 のミリ秒 / 読み込み済みクラス数 / JIT 時間 (ミリ秒)",
+          "418 / 3,825 / 6,271"
+         ]
+        ],
+        "widths": [
+         "52mm",
+         "80mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "題材の控え (snapshot.json)",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "キー",
+         "内容"
+        ],
+        "rows": [
+         [
+          "note / sourceRoot / scannedAt",
+          "説明・題材の場所・読んだ日"
+         ],
+         [
+          "packages",
+          "パッケージごとの name・files・lines"
+         ],
+         [
+          "testFiles / testLines",
+          "テストの数"
+         ],
+         [
+          "pom",
+          "groupId・artifactId・version・release・finalName"
+         ],
+         [
+          "dependencies",
+          "groupId・artifactId・version・scope・type"
+         ],
+         [
+          "plugins",
+          "\"artifactId 版\""
+         ],
+         [
+          "sampleSource",
+          "PasswordHasher.java の先頭部分"
+         ],
+         [
+          "libJars / depTree / optionalOfMssql / m2Found",
+          "target\\lib の JAR・依存の木 (parent → child)・optional の数・.m2 にあった依存"
+         ],
+         [
+          "classFiles / innerClasses / testClassFiles / majorVersion / minorVersion",
+          "class ファイルの数と版"
+         ],
+         [
+          "poolCount / poolPreview",
+          "PasswordHasher の定数プールの数と先頭 14 件"
+         ],
+         [
+          "bytecode / notes",
+          "逆アセンブルした命令 (verify・derive・concat・lambda・clinit・main など) と添え書き (レシピ・ブートストラップ)"
+         ],
+         [
+          "compilerMade",
+          "lambdaMethods・concatBootstraps・lambdaBootstraps・objectMethodsBootstraps・records・clinit"
+         ],
+         [
+          "jar",
+          "name・entries・mainClass・classPath"
+         ],
+         [
+          "db",
+          "tables・views・sqlFiles"
+         ],
+         [
+          "features",
+          "書き方 7 種の数"
+         ],
+         [
+          "image",
+          "found・modules・hasLocaledata・cfg"
+         ]
+        ],
+        "widths": [
+         "70mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "公式資料 (official.json)",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "キー",
+         "内容"
+        ],
+        "rows": [
+         [
+          "fetchedAt / origin",
+          "取得日時 (yyyy-MM-dd HH:mm) / live・cache・bundled"
+         ],
+         [
+          "jlsVersions / jvmsVersions / jvmsUsed",
+          "JLS・JVMS の版の一覧 / 命令を読んだ JVMS の版"
+         ],
+         [
+          "instructions",
+          "命令ごとの mnemonic・opcode・section・anchor・operation・description"
+         ],
+         [
+          "majorMin / majorMax",
+          "JVMS 第 4 章の major の範囲"
+         ],
+         [
+          "classVersions",
+          "表 1.2-A の javaSe・released・earliest・latest"
+         ],
+         [
+          "releases",
+          "OpenJDK のリリース (version・status)"
+         ],
+         [
+          "jeps / featureJeps",
+          "リリースごとの JEP (number・title) / 書き方と JEP の対応 (feature・release・jep・title・confirmed)"
+         ],
+         [
+          "mavenLatest / mavenLatestStable / mavenVersions",
+          "Maven 本体の最新・最新安定版・版の数"
+         ],
+         [
+          "deps",
+          "依存ごとの groupId・artifactId・used・latest・release・lastUpdated"
+         ],
+         [
+          "javaManVersion / javaOptions",
+          "man ページの Java SE の版 / オプション → 説明"
+         ],
+         [
+          "sources",
+          "取得元ごとの key・name・url・ok・count・message"
+         ]
+        ],
+        "widths": [
+         "62mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "進み具合ファイル (progress.json)",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "型",
+         "既定値",
+         "説明"
+        ],
+        "rows": [
+         [
+          "stages",
+          "{ \"番号\": { cleared, bestScore, bestCorrect } }",
+          "{}",
+          "ステージごとの記録"
+         ],
+         [
+          "muted",
+          "bool",
+          "false",
+          "音を消しているか"
+         ],
+         [
+          "textSpeed",
+          "int",
+          "40",
+          "文字の速さ (10〜120 に丸めて読む)"
+         ]
+        ],
+        "widths": [
+         "24mm",
+         "64mm",
+         "18mm",
+         null
+        ]
+       }
+      },
+      {
+       "p": "読めない・壊れている場合は空の状態で始める。"
+      }
+     ]
+    },
+    {
+     "title": "承認ルートマスタ (再現)",
+     "blocks": [
+      {
+       "p": "題材の db\\02_master_seed.sql の m_approval_rule (RuleGroup = EXPENSE) の 9 行と同じ値 (C# 版と同じ)。少額 (0〜49,999.99): 部門長承認 → 経理確認 / 中額 (50,000〜299,999.99): + 役員承認 / 高額 (300,000〜999,999,999.99): 部門長承認 → 経理確認 → 経理部長承認 → 役員承認。テストで seed の SQL と 9 行が一致することを確かめる。"
+      }
+     ]
+    },
+    {
+     "title": "ドット絵とパレット",
+     "blocks": [
+      {
+       "items": [
+        [
+         "パレット",
+         "16 色 (PICO-8 と同じ並び): Black / Navy / Plum / Forest / Brown / Slate / Silver / White / Red / Orange / Yellow / Green / Sky / Lavender / Pink / Peach。ドット絵は 16 進 1 文字、'.' と空白は透明"
+        ],
+        [
+         "ドット絵 (21)",
+         "hero / hero2 / hakase / robot / person / box / file / jar / db / pc / gear / cloud / stamp / coin / lock / bank / star / tree / house / app / book"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "外部インターフェース",
+   "sections": [
+    {
+     "title": "コマンドライン引数",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "引数",
+         "説明"
+        ],
+        "rows": [
+         [
+          "--source <フォルダー>",
+          "題材の場所"
+         ],
+         [
+          "--shots <フォルダー> [--realbuild]",
+          "全画面を PNG で書き出して終了 (System.exit(0))"
+         ],
+         [
+          "--dump-snapshot <ファイル>",
+          "題材を読んだ値を JSON に書き出す (題材が無ければ終了コード 1)"
+         ],
+         [
+          "--fetch-official <ファイル> [--raw <フォルダー>]",
+          "公式資料を取得して JSON に書き出す (origin = bundled)"
+         ],
+         [
+          "--make-icon <ファイル>",
+          "app.ico を書き出す"
+         ]
+        ],
+        "widths": [
+         "62mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "環境変数",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "名前",
+         "用途"
+        ],
+        "rows": [
+         [
+          "BUILDQUEST_JAVA_SOURCE",
+          "題材フォルダーの場所"
+         ],
+         [
+          "MAVEN_HOME / M2_HOME / PATH",
+          "mvn.cmd の場所"
+         ],
+         [
+          "JAVA_HOME",
+          "Maven に渡す JDK (無ければ実行中の JVM の java.home)"
+         ],
+         [
+          "MAVEN_OPTS",
+          "既存の値に -Dstdout.encoding=UTF-8 -Dstderr.encoding=UTF-8 を足して Maven に渡す"
+         ]
+        ],
+        "widths": [
+         "54mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "公式サイト (取得元)",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "取得元",
+         "URL",
+         "読むもの"
+        ],
+        "rows": [
+         [
+          "Java 仕様書の索引",
+          "https://docs.oracle.com/javase/specs/",
+          "JLS / JVMS の版の一覧"
+         ],
+         [
+          "JVMS 第 6 章",
+          "https://docs.oracle.com/javase/specs/jvms/se{N}/html/jvms-6.html (新しい版から順に試す)",
+          "命令ごとの Operation / Forms / Description と節"
+         ],
+         [
+          "JVMS 第 4 章",
+          "…/jvms-4.html",
+          "major_version の範囲"
+         ],
+         [
+          "JVMS 第 1 章",
+          "…/jvms-1.html",
+          "表 1.2-A (Java SE と major)"
+         ],
+         [
+          "OpenJDK",
+          "https://openjdk.org/projects/jdk/",
+          "リリース一覧 (GA・開発中)"
+         ],
+         [
+          "OpenJDK 各リリース",
+          "https://openjdk.org/projects/jdk/{N}/",
+          "JEP 一覧 (最新 GA・開発中・書き方 6 種の JDK 10/14/15/16/21)"
+         ],
+         [
+          "Maven Central (Maven 本体)",
+          "https://repo.maven.apache.org/maven2/org/apache/maven/apache-maven/maven-metadata.xml",
+          "最新版・安定版"
+         ],
+         [
+          "Maven Central (題材の依存)",
+          "https://repo.maven.apache.org/maven2/{groupId}/{artifactId}/maven-metadata.xml",
+          "同じ系統 (.jre11 / .x64) の最新安定版"
+         ],
+         [
+          "java コマンド",
+          "https://docs.oracle.com/en/java/javase/{N}/docs/specs/man/java.html (最新 GA、だめなら 25)",
+          "--add-modules・--enable-native-access・-verbose:class・-Xint・-XX:-TieredCompilation・-Xshare: の最初の段落"
+         ]
+        ],
+        "widths": [
+         "32mm",
+         "76mm",
+         null
+        ]
+       }
+      },
+      {
+       "p": "HTTP GET、User-Agent「BuildQuestJava/1.0 (learning game; java.net.http)」、タイムアウト 30 秒、状態 200 のみ採用。"
+      }
+     ]
+    },
+    {
+     "title": "題材フォルダーから読むもの",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ファイル",
+         "読む内容"
+        ],
+        "rows": [
+         [
+          "pom.xml",
+          "groupId・artifactId・version・properties・finalName・dependencies・plugins"
+         ],
+         [
+          "src/main/java/**/*.java",
+          "パッケージごとのファイル数・行数、書き方 7 種の数 (コメントと文字列を除く)"
+         ],
+         [
+          "src/test/java/**/*.java",
+          "ファイル数と行数"
+         ],
+         [
+          "kikan/core/services/PasswordHasher.java・AuthService.java",
+          "画面で見せるソースの行"
+         ],
+         [
+          "target/lib/*.jar と ~/.m2 の各依存の pom",
+          "JAR の一覧、依存の木、optional の数"
+         ],
+         [
+          "target/classes/**/*.class・target/test-classes",
+          "数と解析 (自作の読み取り器、ロードも実行もしない)"
+         ],
+         [
+          "target/workflow-kikan.jar",
+          "件数・MANIFEST の Main-Class と Class-Path"
+         ],
+         [
+          "db/*.sql",
+          "CREATE TABLE / VIEW"
+         ],
+         [
+          "%LOCALAPPDATA%\\Programs\\WorkflowKikanJava",
+          "runtime\\release の MODULES、app\\WorkflowKikanJava.cfg"
+         ]
+        ],
+        "widths": [
+         "70mm",
+         null
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "処理仕様",
+   "sections": [
+    {
+     "title": "class ファイルの読み取り",
+     "blocks": [
+      {
+       "p": "JVMS 第 4 章のとおり先頭から読む: 0xCAFEBABE → minor / major → 定数プール (Long / Double の次の番号は空) → アクセス修飾子 → 自分と親 → インターフェース → フィールド → メソッド (Code 属性) → 属性 (BootstrapMethods)。逆アセンブラは Code 属性を 1 命令ずつ読み、記述子を Java の型名に直して「12: invokestatic PasswordHasher.derive(String, byte[]) → byte[]」の形にする。命令表は 0〜201 番 (breakpoint / impdep は載せない)。invokedynamic はブートストラップの呼び先と引数 (StringConcatFactory のレシピ、LambdaMetafactory のメソッドハンドル) を添える。"
+      }
+     ]
+    },
+    {
+     "title": "書き方の数え方",
+     "blocks": [
+      {
+       "p": "コメント・文字列・文字リテラル (テキストブロックを含む) を空白に置き換えてから、ラムダ式 (->)、var、switch の矢印、テキストブロック、instanceof のパターン、record、switch のパターンの 7 種類を数える。"
+      }
+     ]
+    },
+    {
+     "title": "公式ページの解析",
+     "blocks": [
+      {
+       "p": "タグを消して文字参照を戻し、空白をまとめる。命令は小見出し (Operation / Forms / Description) の間を切り出し、aload_<n> の節は aload_0〜aload_3 に分けて登録する。JEP 一覧は新旧 2 つのページの書き方に合わせる。最新安定版は、使っている版に .jre11 や .x64 のような後ろの印があれば同じ印の版だけから選び、版は数字の部分を数として比べる。見つからない所は空のまま返す。"
+      }
+     ]
+    },
+    {
+     "title": "差分",
+     "blocks": [
+      {
+       "p": "前回と今回で、JVMS の最新版・JDK の最新 GA と開発中・major の上限・命令の数と説明が変わった命令・版数表の行数・追加された JEP・Maven の最新と安定版・依存の最新版・java のオプションの説明を比べ、変わった点を 1 行ずつ出す。無ければ「前回から変わったところはありません。」。"
+      }
+     ]
+    },
+    {
+     "title": "業務計算 (BusinessSim)",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "処理",
+         "規則"
+        ],
+        "rows": [
+         [
+          "承認ルート",
+          "@Amount >= MinAmount AND @Amount <= MaxAmount を StepNo 順 (BigDecimal で比較)"
+         ],
+         [
+          "消費税",
+          "税額 = floor(税込額 × 税率 ÷ (1 + 税率))、明細ごと。題材の TaxCalculator.calculate と 6 通りで一致することをテストで確認"
+         ],
+         [
+          "立替精算の仕訳 / 貸借一致",
+          "借方 費用・仮払消費税等 / 貸方 未払金。借方合計.compareTo(貸方合計) == 0 のときだけ登録"
+         ],
+         [
+          "BigDecimal",
+          "double の 0.1 × 3 回 = 0.30000000000000004、BigDecimal は 0.3。比較は compareTo"
+         ],
+         [
+          "インボイス登録番号",
+          "T + 13 桁の数字"
+         ],
+         [
+          "アカウントロック",
+          "連続失敗 5 回で 15 分"
+         ],
+         [
+          "PBKDF2",
+          "HMAC-SHA256 を MessageDigest で組み、反復 100,000 回・32 バイト。題材の PasswordHasher.derive と JCE の PBKDF2WithHmacSHA256 の両方と一致することをテストで確認"
+         ],
+         [
+          "全銀ファイル",
+          "1 行 120 バイト固定 (windows-31j)。題材の ZenginWriter.build と 4 レコードが一致することをテストで確認"
+         ]
+        ],
+        "widths": [
+         "36mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "採点・時間の扱い",
+     "blocks": [
+      {
+       "code": "得点   = Σ 問ごと { 1 回目: 150, 2 回目: 50, 3 回目以降: 0 }\n★     = 一発正解数 × 3 ÷ 問題数\n解放   = ステージ番号 ≦ 1 または 1 つ前がクリア済み\nフレーム = Swing Timer 15 ms (EDT 上)。dt は最大 0.1 秒\nフェード = 1 秒あたり 4 (暗転 0.25 秒 → 切替 → 明転 0.25 秒)\n自動再生 = 全文表示から 2.6 秒で次のコマ"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "非機能",
+   "sections": [
+    {
+     "title": "性能",
+     "blocks": [
+      {
+       "items": [
+        [
+         "起動",
+         "題材の全 .class の解析を含むため約 5 秒 (初回はもっと長いことがある)"
+        ],
+        [
+         "描画",
+         "約 60 fps (15 ms の Swing Timer)"
+        ],
+        [
+         "本物のビルド",
+         "mvn compile の時間に依存 (撮影時、全ファイルの翻訳で 261.1 秒)。画面は止まらない (裏のスレッド)"
+        ],
+        [
+         "公式資料の取得",
+         "裏のスレッドで行い、画面は止まらない。1 ページのタイムアウト 30 秒"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    },
+    {
+     "title": "セキュリティ",
+     "blocks": [
+      {
+       "items": [
+        [
+         "題材への書き込み",
+         "しない。本物のビルドは %TEMP% の写しで行う (テストで題材のフォルダーが変わらないことを確認)"
+        ],
+        [
+         "class ファイル",
+         "バイト列として読むだけで、ロードも実行もしない"
+        ],
+        [
+         "通信",
+         "HTTPS の GET のみ。送る情報は User-Agent だけ"
+        ],
+        [
+         "認証・権限",
+         "ログインは無い。管理者権限は不要 (配置先は利用者フォルダー)"
+        ],
+        [
+         "秘密情報",
+         "持たない"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    },
+    {
+     "title": "ログ・エラー処理",
+     "blocks": [
+      {
+       "items": [
+        [
+         "ログ",
+         "ファイルへのログは出さない。公式資料の取得では取ったページを raw\\ に残す"
+        ],
+        [
+         "保存・音",
+         "失敗しても無視して続ける"
+        ],
+        [
+         "題材・公式資料",
+         "読めなければ同梱の控えに切り替える"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "設定",
+   "sections": [
+    {
+     "title": "設定項目",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "項目",
+         "設定場所",
+         "既定値",
+         "説明"
+        ],
+        "rows": [
+         [
+          "音",
+          "M キー → progress.json の muted",
+          "ON",
+          "効果音を鳴らすか"
+         ],
+         [
+          "文字の速さ",
+          "+ / - → textSpeed",
+          "40",
+          "10〜120 文字/秒"
+         ],
+         [
+          "題材の場所",
+          "--source / BUILDQUEST_JAVA_SOURCE",
+          "自動探索",
+          "pom.xml と src\\main\\java\\kikan がある場所"
+         ],
+         [
+          "Maven",
+          "MAVEN_HOME / M2_HOME / PATH",
+          "-",
+          "本物のビルドで使う mvn.cmd"
+         ],
+         [
+          "Java オプション",
+          "build.ps1 の --java-options",
+          "-Dfile.encoding=UTF-8 -Dsun.java2d.uiScale=1",
+          "app-image の .cfg に入る"
+         ]
+        ],
+        "widths": [
+         "28mm",
+         "52mm",
+         "30mm",
+         null
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ビルド・配置・運用",
+   "sections": [
+    {
+     "title": "ビルド",
+     "blocks": [
+      {
+       "code": "pwsh -File build.ps1            # JAR → jpackage → 配置 → ショートカット (テストは飛ばす)\npwsh -File build.ps1 -RunTests  # テストも流す (本物の mvn compile を含むので 2〜3 分)\nmvn -o -B test                  # テストだけ\njava -cp target\\classes buildquest.Main --shots docs\\screenshots --realbuild"
+      }
+     ]
+    },
+    {
+     "title": "build.ps1 の手順",
+     "blocks": [
+      {
+       "items": [
+        [
+         "1. JAR",
+         "target\\dist と target\\jpackage-input を強制削除 (jpackage の EXE は読み取り専用で mvn clean が消せないため) → mvn -B -q clean package"
+        ],
+        [
+         "2. jpackage",
+         "JAR だけを jpackage-input に置き、--type app-image --name BuildQuestJava --app-version 1.0.0 --main-class buildquest.Main --icon app.ico --add-modules (10 モジュール) で target\\dist に作る"
+        ],
+        [
+         "3. 配置",
+         "動いている BuildQuestJava を止め、%LOCALAPPDATA%\\Programs\\BuildQuestJava を入れ替える"
+        ],
+        [
+         "4. ショートカット",
+         "デスクトップとスタートメニューに「ビルドクエスト (Java版).lnk」"
+        ]
+       ],
+       "head": "手順"
+      }
+     ]
+    },
+    {
+     "title": "運用",
+     "blocks": [
+      {
+       "items": [
+        [
+         "バックアップ",
+         "%APPDATA%\\BuildQuestJava (progress.json と official\\)"
+        ],
+        [
+         "控えの更新",
+         "java -cp target\\classes buildquest.Main --dump-snapshot src\\main\\resources\\buildquest\\snapshot.json、公式資料は --fetch-official src\\main\\resources\\buildquest\\official.json --raw <フォルダー>"
+        ],
+        [
+         "後片付け",
+         "%TEMP%\\BuildQuestJava\\work は残る (削除は手動)"
+        ],
+        [
+         "アンインストール",
+         "%LOCALAPPDATA%\\Programs\\BuildQuestJava と 2 つのショートカットを削除する (スクリプトは無い)"
+        ]
+       ],
+       "head": "項目"
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "テスト",
+   "sections": [
+    {
+     "title": "テストの種類と件数",
+     "blocks": [
+      {
+       "p": "JUnit 5。テストメソッド 102 個 (うち 1 個は全 57 場面のパラメーター化) で、実行数は 101 + 57 = 158 件 (README の記載 158 件と一致)。実行は mvn -o -B test (絞り込みは -Dtest=クラス名)。surefire は -Djava.awt.headless=true で実行する。"
+      },
+      {
+       "table": {
+        "head": [
+         "テストクラス",
+         "件数",
+         "主な確認内容"
+        ],
+        "rows": [
+         [
+          "core/ContentTest",
+          "12",
+          "8 ステージの順、コマ数、全場面に描画関数、話し手、台詞が 3 行に収まる (実物・控え)、差し込み、クイズ・用語・ゴールが枠に収まる"
+         ],
+         [
+          "core/ScannerTest",
+          "12",
+          "題材の探索、パッケージごとの数、pom、lib と依存の木、class と JAR、DB、サンプルソース、題材に書き込まない、控えの形、JSON 往復、差し込み、行数"
+         ],
+         [
+          "core/ClassFileTest",
+          "8",
+          "JDK 自身のクラスを java.lang.classfile API と照合、命令表、記述子、不正なバイト列、その場で翻訳したクラスの indy、題材の PasswordHasher / AuthService"
+         ],
+         [
+          "core/OfficialTest",
+          "15",
+          "控えのページで各パーサー (索引・命令 202・自作の命令表と一致・major の範囲・表 1.2-A・リリース・JEP・Maven・java オプション)、控えの読み込み、JSON 往復、差分、保存、ネット接続時の索引取得"
+         ],
+         [
+          "core/SimTest",
+          "13",
+          "承認ルート (seed SQL と一致)、消費税 (題材と一致)、仕訳、全銀 (Shift_JIS 120 バイト・題材と一致)、PBKDF2 (JCE・題材と一致)、ロック、インボイス、BigDecimal"
+         ],
+         [
+          "core/LexerTest",
+          "6",
+          "トークン分割、文字列・コメント・矢印、位置、書き方の数、javac の本物のエラー (日本語)・正しいソースの成功"
+         ],
+         [
+          "core/JsonAndProgressTest",
+          "8",
+          "JSON の往復・エスケープ・BOM・不正な文字列、採点と★、記録と解放、保存と読み込み、壊れたデータ、保存先"
+         ],
+         [
+          "app/ArtTest",
+          "3",
+          "全 57 場面を 7 つの時刻 × 実物と控えで描いて例外なし・会話窓に描かない (パラメーター化)、未知の場面、全コマの画面"
+         ],
+         [
+          "app/CanvasTest",
+          "10",
+          "文字幅、折返し、省略、アンチエイリアスなしの日本語、日本語フォント、図形、ドット絵、網点、効果音、音なしで例外なし"
+         ],
+         [
+          "app/ScenesTest",
+          "11",
+          "タイトルのメニュー、鍵、コマ送り、自動再生、クイズと結果、選び直し、図鑑、公式資料室のページと命令の順、題材なしの本物のビルド、ステージ 5 の JVM の値、自動撮影"
+         ],
+         [
+          "app/RealBuildTest",
+          "4",
+          "本物の mvn compile が成功し .class が読める、2 回目が増分、画面にできたてのバイトコード、変わったファイルだけ写す"
+         ]
+        ],
+        "widths": [
+         "36mm",
+         "12mm",
+         null
+        ]
+       }
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "制約事項・既知の課題",
+   "sections": [
+    {
+     "title": "制約事項",
+     "blocks": [
+      {
+       "ul": [
+        "題材のデータベースにはつながない。DB 周りの解説は題材のソースを読んで書いたものである。",
+        "本物のビルドは JDK 25 と Maven が前提で、compile まで (package・jpackage は行わない)。",
+        "公式ページの形が変わると、その項目は「取得できませんでした」になり、ほかの取得元と同梱の控えで動く。",
+        "効果音が実際に聞こえることは耳では確かめていない (音が出せない PC でも落ちないことはテストで確認)。",
+        "起動に約 5 秒かかる (全 .class の解析)。",
+        "ステージ 4 の既定モジュール数 52 は 2026-10-11 の実測値を定数で持つ。",
+        "イメージの部分 (ステージ 2 の端末の抜粋、ステージ 5 の JIT の段階と EDT の流れ、ステージ 6 のロック残り時間、ステージ 7 の rollback、全銀の銀行・口座) は説明用である。"
+       ]
+      }
+     ]
+    }
+   ]
+  },
+  {
+   "title": "ソースファイル一覧",
+   "sections": [
+    {
+     "title": "ファイルと役割 (src/main/java/buildquest 配下ほか)",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "ファイル",
+         "役割"
+        ],
+        "rows": [
+         [
+          "buildquest/Main.java",
+          "入口。--shots / --source / --dump-snapshot / --fetch-official / --make-icon の処理と窓の起動"
+         ],
+         [
+          "buildquest/IconMaker.java",
+          "ドット絵からアイコン (窓用の画像・app.ico) を作る"
+         ],
+         [
+          "app/GameFrame.java",
+          "Swing の窓。15 ms タイマー、整数倍の拡大描画、キー・マウス、F1 / F11 / F12"
+         ],
+         [
+          "app/Shots.java",
+          "自動撮影"
+         ],
+         [
+          "app/engine/Game.java",
+          "共有状態・画面切替・フェード・実測値 (PBKDF2・JVM・javac)・公式資料"
+         ],
+         [
+          "app/engine/Scene.java",
+          "画面の基底クラス"
+         ],
+         [
+          "app/engine/PixelCanvas.java",
+          "384×216 のキャンバス。ＭＳ ゴシックをアンチエイリアスなしで 1 文字ずつ置く、図形・網点・折返し"
+         ],
+         [
+          "app/engine/Ui.java",
+          "会話窓・見出し帯・カーソル・★・操作説明"
+         ],
+         [
+          "app/engine/Sfx.java",
+          "効果音 (矩形波を javax.sound で)"
+         ],
+         [
+          "app/scenes/*.java (8)",
+          "Title / Map / Stage / Quiz / Result / Glossary / RealBuild / Library の各画面"
+         ],
+         [
+          "app/art/StageArt.java",
+          "場面名 → 描画関数の表と共通部品"
+         ],
+         [
+          "app/art/Art1〜Art8.java",
+          "ステージ 1〜8 の場面アニメーション (57 種類)"
+         ],
+         [
+          "core/content/Models.java・StageCatalog.java",
+          "台本のモデルと全 8 ステージの台本"
+         ],
+         [
+          "core/facts/ProjectFacts.java",
+          "題材の実データのモデル・差し込み値・JSON 変換・控え"
+         ],
+         [
+          "core/facts/ProjectScanner.java",
+          "題材フォルダーの探索と読み取り"
+         ],
+         [
+          "core/facts/RealBuild.java",
+          "本物のビルド (写し・mvn の実行・結果)"
+         ],
+         [
+          "core/classfile/ClassFile.java",
+          "自作の class ファイル読み取り器 (JVMS 第 4 章)"
+         ],
+         [
+          "core/classfile/Disassembler.java",
+          "Code 属性の逆アセンブル (javap -c の小さい版)"
+         ],
+         [
+          "core/classfile/Opcodes.java",
+          "命令表 (0〜201 番の名前とオペランドの形)"
+         ],
+         [
+          "core/classfile/OpcodeNotes.java",
+          "命令の日本語の一言説明"
+         ],
+         [
+          "core/lang/MiniLexer.java・JavaSourceStats.java・JavacProbe.java",
+          "レキサー・書き方の数え方・javac の呼び出し"
+         ],
+         [
+          "core/official/OfficialData.java・OfficialFetcher.java・OfficialParsers.java・OfficialStore.java",
+          "公式資料のモデル・取得・解析・保存と差分"
+         ],
+         [
+          "core/sim/BusinessSim.java",
+          "業務の再現"
+         ],
+         [
+          "core/game/GameProgress.java",
+          "進み具合・採点"
+         ],
+         [
+          "core/json/Json.java",
+          "小さな JSON の読み書き (外部ライブラリなし)"
+         ],
+         [
+          "core/pixel/Palette.java・Sprite.java・SpriteBank.java",
+          "16 色パレットとドット絵 21 種類"
+         ],
+         [
+          "resources/buildquest/snapshot.json・official.json・app.ico",
+          "題材の控え・公式資料の控え・アイコン"
+         ],
+         [
+          "src/test/java (12 ファイル)",
+          "JUnit 5 のテスト (11 クラス) と補助 (TestSupport)"
+         ],
+         [
+          "src/test/resources/official (21 ファイル)",
+          "2026-10-11 に取得した公式ページ (パーサーのテスト用)"
+         ],
+         [
+          "pom.xml / build.ps1",
+          "Maven の設計図 / JAR → jpackage → 配置 → ショートカット"
+         ]
+        ],
+        "widths": [
+         "80mm",
+         null
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "appendix": true
+  },
+  {
+   "title": "テスト一覧",
+   "sections": [
+    {
+     "title": "buildquest/app/ArtTest",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "テストメソッド"
+        ],
+        "rows": [
+         [
+          "1",
+          "sceneDrawsWithoutTouchingTheDialog"
+         ],
+         [
+          "2",
+          "unknownSceneShowsAMessageInsteadOfFailing"
+         ],
+         [
+          "3",
+          "everyBeatRendersAsAFullScreen"
+         ]
+        ],
+        "widths": [
+         "12mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "buildquest/app/CanvasTest",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "テストメソッド"
+        ],
+        "rows": [
+         [
+          "1",
+          "measuresHalfAndFullWidth"
+         ],
+         [
+          "2",
+          "wrapKeepsWordsAndHangsPunctuation"
+         ],
+         [
+          "3",
+          "ellipsisFits"
+         ],
+         [
+          "4",
+          "japaneseGlyphsAreDrawnWithoutAntialiasing"
+         ],
+         [
+          "5",
+          "usesAJapaneseCapableFont"
+         ],
+         [
+          "6",
+          "shapesStayInsideTheCanvas"
+         ],
+         [
+          "7",
+          "spritesAreRectangularAndUsePalette"
+         ],
+         [
+          "8",
+          "ditherCoversAQuarterPerLevel"
+         ],
+         [
+          "9",
+          "squareWaveSounds"
+         ],
+         [
+          "10",
+          "silentSfxNeverThrows"
+         ]
+        ],
+        "widths": [
+         "12mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "buildquest/app/RealBuildTest",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "テストメソッド"
+        ],
+        "rows": [
+         [
+          "1",
+          "realMavenCompileSucceedsAndProducesReadableClasses"
+         ],
+         [
+          "2",
+          "secondCompileIsIncremental"
+         ],
+         [
+          "3",
+          "sceneShowsTheFreshBytecode"
+         ],
+         [
+          "4",
+          "prepareCopiesOnlyChangedFiles"
+         ]
+        ],
+        "widths": [
+         "12mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "buildquest/app/ScenesTest",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "テストメソッド"
+        ],
+        "rows": [
+         [
+          "1",
+          "titleMenuLeadsToEachScreen"
+         ],
+         [
+          "2",
+          "lockedStagesCannotBeEntered"
+         ],
+         [
+          "3",
+          "stageAdvancesBeatByBeatAndKeepsAnimationTimeOnTheSameScene"
+         ],
+         [
+          "4",
+          "autoModeAdvances"
+         ],
+         [
+          "5",
+          "finishingAStageGoesThroughQuizAndResult"
+         ],
+         [
+          "6",
+          "wrongAnswerCannotBeChosenTwice"
+         ],
+         [
+          "7",
+          "glossaryOpensOnlyClearedTerms"
+         ],
+         [
+          "8",
+          "libraryPagesAndInstructionOrder"
+         ],
+         [
+          "9",
+          "realBuildSceneWithoutSubjectIsUnavailable"
+         ],
+         [
+          "10",
+          "stageFiveRefreshesLiveJvmNumbers"
+         ],
+         [
+          "11",
+          "shotsWriteEveryScreen"
+         ]
+        ],
+        "widths": [
+         "12mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "buildquest/core/ClassFileTest",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "テストメソッド"
+        ],
+        "rows": [
+         [
+          "1",
+          "readsJdkObjectClass"
+         ],
+         [
+          "2",
+          "instructionCountsMatchTheClassFileApi"
+         ],
+         [
+          "3",
+          "opcodeTableMatchesItself"
+         ],
+         [
+          "4",
+          "descriptorsBecomeJavaTypes"
+         ],
+         [
+          "5",
+          "rejectsNonClassBytes"
+         ],
+         [
+          "6",
+          "findsConcatAndLambdaBootstrapsInFreshlyCompiledCode"
+         ],
+         [
+          "7",
+          "subjectPasswordHasherBytecode"
+         ],
+         [
+          "8",
+          "subjectAuthServiceConcatLambdaAndClinit"
+         ]
+        ],
+        "widths": [
+         "12mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "buildquest/core/ContentTest",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "テストメソッド"
+        ],
+        "rows": [
+         [
+          "1",
+          "eightStagesInOrder"
+         ],
+         [
+          "2",
+          "beatCountIsAboutSixty"
+         ],
+         [
+          "3",
+          "everySceneHasAPainterAndEveryPainterIsUsed"
+         ],
+         [
+          "4",
+          "speakersAreKnown"
+         ],
+         [
+          "5",
+          "dialogFitsThreeLinesWithLiveFacts"
+         ],
+         [
+          "6",
+          "dialogFitsThreeLinesWithSnapshot"
+         ],
+         [
+          "7",
+          "placeholdersUsedInScriptExist"
+         ],
+         [
+          "8",
+          "quizHasThreeQuestionsWithValidAnswers"
+         ],
+         [
+          "9",
+          "quizTextsFitTheirBoxes"
+         ],
+         [
+          "10",
+          "termsAreUniqueAndFitTheGlossary"
+         ],
+         [
+          "11",
+          "stageTitlesAndGoalsFitTheMapWindow"
+         ],
+         [
+          "12",
+          "resultTermLineFits"
+         ]
+        ],
+        "widths": [
+         "12mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "buildquest/core/JsonAndProgressTest",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "テストメソッド"
+        ],
+        "rows": [
+         [
+          "1",
+          "jsonRoundTripKeepsValuesAndOrder"
+         ],
+         [
+          "2",
+          "jsonParsesEscapesAndBom"
+         ],
+         [
+          "3",
+          "jsonRejectsBrokenText"
+         ],
+         [
+          "4",
+          "scoreAndStars"
+         ],
+         [
+          "5",
+          "recordKeepsBestAndUnlocksNext"
+         ],
+         [
+          "6",
+          "saveAndLoadRoundTrip"
+         ],
+         [
+          "7",
+          "brokenSaveStartsFresh"
+         ],
+         [
+          "8",
+          "defaultPathIsUnderAppData"
+         ]
+        ],
+        "widths": [
+         "12mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "buildquest/core/LexerTest",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "テストメソッド"
+        ],
+        "rows": [
+         [
+          "1",
+          "lexLineSplitsIntoExpectedTokens"
+         ],
+         [
+          "2",
+          "stringsCommentsAndArrows"
+         ],
+         [
+          "3",
+          "tokensKeepTheirStartPositions"
+         ],
+         [
+          "4",
+          "featureCountsIgnoreCommentsAndStrings"
+         ],
+         [
+          "5",
+          "javacReportsTheTypeErrorInJapanese"
+         ],
+         [
+          "6",
+          "javacAcceptsCorrectSource"
+         ]
+        ],
+        "widths": [
+         "12mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "buildquest/core/OfficialTest",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "テストメソッド"
+        ],
+        "rows": [
+         [
+          "1",
+          "specsIndexListsJlsAndJvmsVersions"
+         ],
+         [
+          "2",
+          "jvmsChapter6HasAllInstructions"
+         ],
+         [
+          "3",
+          "ownOpcodeTableAgreesWithTheOfficialSpec"
+         ],
+         [
+          "4",
+          "jvmsChapter4MajorRange"
+         ],
+         [
+          "5",
+          "jvmsTable12AMapsJava25ToMajor69"
+         ],
+         [
+          "6",
+          "openJdkReleases"
+         ],
+         [
+          "7",
+          "jepListsOfNewAndOldPageFormats"
+         ],
+         [
+          "8",
+          "mavenMetadataAndStableVersions"
+         ],
+         [
+          "9",
+          "javaLauncherOptions"
+         ],
+         [
+          "10",
+          "textDecodesEntitiesAndDropsInlineTags"
+         ],
+         [
+          "11",
+          "bundledCopyLoads"
+         ],
+         [
+          "12",
+          "officialDataJsonRoundTrip"
+         ],
+         [
+          "13",
+          "diffFindsChanges"
+         ],
+         [
+          "14",
+          "storeSavesAndKeepsThePrevious"
+         ],
+         [
+          "15",
+          "liveFetchOfTheSpecsIndex"
+         ]
+        ],
+        "widths": [
+         "12mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "buildquest/core/ScannerTest",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "テストメソッド"
+        ],
+        "rows": [
+         [
+          "1",
+          "locateFindsTheSubject"
+         ],
+         [
+          "2",
+          "countsJavaFilesPerPackage"
+         ],
+         [
+          "3",
+          "readsPom"
+         ],
+         [
+          "4",
+          "libJarsAndDependencyTree"
+         ],
+         [
+          "5",
+          "classFilesAndJar"
+         ],
+         [
+          "6",
+          "databaseScripts"
+         ],
+         [
+          "7",
+          "sampleSourceIsTheRealPasswordHasher"
+         ],
+         [
+          "8",
+          "scanningDoesNotWriteIntoTheSubject"
+         ],
+         [
+          "9",
+          "snapshotLoadsAndMatchesTheShapeOfALiveScan"
+         ],
+         [
+          "10",
+          "factsJsonRoundTrip"
+         ],
+         [
+          "11",
+          "placeholdersAreFilled"
+         ],
+         [
+          "12",
+          "countLinesLikeAnEditor"
+         ]
+        ],
+        "widths": [
+         "12mm",
+         null
+        ]
+       }
+      }
+     ]
+    },
+    {
+     "title": "buildquest/core/SimTest",
+     "blocks": [
+      {
+       "table": {
+        "head": [
+         "No",
+         "テストメソッド"
+        ],
+        "rows": [
+         [
+          "1",
+          "approvalRouteByAmount"
+         ],
+         [
+          "2",
+          "approvalRulesEqualTheSeedSql"
+         ],
+         [
+          "3",
+          "taxIsFlooredPerLine"
+         ],
+         [
+          "4",
+          "taxMatchesTheSubjectTaxCalculator"
+         ],
+         [
+          "5",
+          "reimburseJournalBalances"
+         ],
+         [
+          "6",
+          "unbalancedJournalIsDetected"
+         ],
+         [
+          "7",
+          "zenginRecordsAre120BytesInShiftJis"
+         ],
+         [
+          "8",
+          "zenginMatchesTheSubjectZenginWriter"
+         ],
+         [
+          "9",
+          "pbkdf2EqualsJceAndTheSubject"
+         ],
+         [
+          "10",
+          "pbkdf2IsMeasured"
+         ],
+         [
+          "11",
+          "lockAfterFiveFailures"
+         ],
+         [
+          "12",
+          "invoiceRegistrationNumber"
+         ],
+         [
+          "13",
+          "bigDecimalVersusDouble"
+         ]
+        ],
+        "widths": [
+         "12mm",
+         null
+        ]
+       }
+      }
+     ]
+    }
+   ],
+   "appendix": true
+  }
+ ]
+}
